@@ -1,7 +1,9 @@
-
 import type { Metadata } from "next";
 import { Gelasio, Lato, Red_Hat_Mono } from "next/font/google";
+
 import "./globals.css";
+import Navbar from "@/components/general/navbar";
+import Footer from "@/components/general/footer";
 
 const gelasio = Gelasio({
   subsets: ["latin"],
@@ -35,11 +37,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${gelasio.variable} ${lato.variable} ${redHatMono.variable}`}
-      >
-        {children}
+    <html
+      lang="en-IN"
+      className={`${gelasio.variable} ${lato.variable} ${redHatMono.variable}`}
+    >
+      <body className="flex min-h-dvh flex-col">
+        <Navbar />
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );

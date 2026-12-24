@@ -67,11 +67,11 @@ const CustomSwiper: React.FC<CustomSwiperProps> = ({
             spaceBetween: 16,
           },
           768: {
-            slidesPerView: 2,
+            slidesPerView: 3,
             spaceBetween: 20,
           },
           1024: {
-            slidesPerView: 3,
+            slidesPerView: 4,
             spaceBetween: 20,
           },
         }}
