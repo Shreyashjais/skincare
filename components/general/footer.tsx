@@ -64,7 +64,7 @@ export default function Footer() {
       </div>
 
       <div className="flex flex-col gap-2 border-t border-outline-variant px-5 py-6 text-sm text-primary-container sm:flex-row sm:items-center sm:justify-between lg:px-6 lg:py-8">
-        <p>© {new Date().getFullYear()} Skincare. All rights reserved.</p>
+      <p>© 2026 Skincare. All rights reserved.</p>
         <p>India (INR ₹)</p>
       </div>
     </footer>
