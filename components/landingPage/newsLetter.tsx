@@ -47,8 +47,7 @@ export default function NewsletterSection() {
             placeholder="Enter your email address"
             disabled={subscribed}
             aria-label="Email address"
-            className="h-11 min-w-0 flex-1 border border-outline-variant bg-white px-3 font-body text-[11px] text-primary outline-none transition-colors placeholder:text-secondary/60 focus:border-primary disabled:opacity-60"
-          />
+          className="h-11 w-full min-w-0 border border-outline-variant bg-white px-3 font-body text-base text-primary outline-none transition-colors placeholder:text-secondary/60 focus:border-primary disabled:opacity-60 sm:flex-1 sm:text-[11px]"  />
 
           <button
             type="submit"
