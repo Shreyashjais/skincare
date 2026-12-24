@@ -56,7 +56,7 @@ export default function MobileSidebar({ isOpen, onClose, links }: Props) {
         <div className="flex h-18 shrink-0 items-center justify-between border-b border-outline-variant/60 px-6">
           <div>
             <span className="font-display text-lg tracking-[0.12em]">
-              Sephora
+              Rhode
             </span>
            
           </div>

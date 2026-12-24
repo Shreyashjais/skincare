@@ -36,7 +36,7 @@ export default function Footer() {
       <div className="grid grid-cols-2 gap-x-6 gap-y-10 px-5 py-12 md:grid-cols-3 lg:grid-cols-4 lg:px-6 lg:py-16">
         <div className="col-span-full lg:col-span-1">
           <Link href="/" className="font-display text-2xl uppercase tracking-wide">
-            Sephora
+            Rhode
           </Link>
           <p className="mt-3 max-w-xs text-sm text-primary-container">
             Editorial botanical skincare crafted for barrier health and unhurried

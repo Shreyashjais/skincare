@@ -57,7 +57,7 @@ export default function Navbar({ cartCount = 2 }: { cartCount?: number }) {
             href="/"
             className="font-display text-xl uppercase tracking-[0.12em] lg:text-2xl"
           >
-            Sephora
+            Rhode
           </Link>
 
           <div className="flex items-center justify-end gap-1 lg:gap-3">

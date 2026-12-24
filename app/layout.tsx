@@ -27,7 +27,7 @@ const redHatMono = Red_Hat_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Skincare | Premium Skincare",
+  title: "Rhode | Premium Skincare",
   description: "Discover premium skincare products.",
 };
 
