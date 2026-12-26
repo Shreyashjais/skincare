@@ -7,7 +7,6 @@ import Footer from "@/components/general/footer";
 import TopLoader from "@/components/general/nextTopLoader";
 import ScrollToTop from "@/components/general/scrollToTop";
 
-
 const gelasio = Gelasio({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -48,7 +47,7 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <ScrollToTop />
         </Suspense>
-        <TopLoader/>
+        <TopLoader />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

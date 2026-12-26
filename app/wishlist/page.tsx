@@ -1,11 +1,10 @@
+import type { Metadata } from "next";
+import WishlistView from "@/components/wishlist/wishlistView";
 
+export const metadata: Metadata = {
+  title: "Wishlist | Skincare",
+};
 
-function page() {
-  return (
-    <div>
-        
-    </div>
-  )
+export default function WishlistPage() {
+  return <WishlistView />;
 }
-
-export default page
