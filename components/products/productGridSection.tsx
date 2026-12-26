@@ -75,7 +75,7 @@ export default function ProductGridSection({
         )}
       </div>
 
-      {isJsEnabled && (
+      {isJsEnabled && canSwipe && (
         <div className="mt-4 flex items-center justify-end gap-2">
           <button
             type="button"

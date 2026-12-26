@@ -51,6 +51,7 @@ export default function ShopToolbar({ shown, total }: { shown: number; total: nu
         <Drawer
           title="Filters"
           placement="left"
+          closable={{ placement: "end" }}
           open={open}
           onClose={() => setOpen(false)}
           rootClassName="lg:hidden"
