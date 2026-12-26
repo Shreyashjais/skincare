@@ -4,6 +4,9 @@ import { Gelasio, Lato, Red_Hat_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/general/navbar";
 import Footer from "@/components/general/footer";
+import TopLoader from "@/components/general/nextTopLoader";
+import ScrollToTop from "@/components/general/scrollToTop";
+
 
 const gelasio = Gelasio({
   subsets: ["latin"],
@@ -42,6 +45,8 @@ export default function RootLayout({
       className={`${gelasio.variable} ${lato.variable} ${redHatMono.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
+        <ScrollToTop/>
+        <TopLoader/>
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -43,7 +43,7 @@ export default function FilterPanel() {
                 type="checkbox"
                 checked={selected(group.key).includes(option.value)}
                 onChange={() => toggle(group.key, option.value)}
-                className="size-4 accent-primary"
+                className="size-4 accent-primary cursor-pointer"
               />
               {option.label}
             </label>

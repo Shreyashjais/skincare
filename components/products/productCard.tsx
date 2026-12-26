@@ -32,7 +32,7 @@ export default function ProductCard({ product, onAddToBag }: ProductCardProps) {
         <Heart className={`size-4 ${wishlisted ? "fill-primary" : ""}`} />
       </button>
 
-      <Link href={`/product/${product.slug}`} className="relative block aspect-square overflow-hidden bg-surface-container">
+      <Link href={`/shop/${product.slug}`} className="relative block aspect-square overflow-hidden bg-surface-container">
         <Image
           src={product.image}
           alt={product.name}

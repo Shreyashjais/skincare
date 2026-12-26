@@ -1,6 +1,6 @@
 import { IProduct } from "@/interface/product";
 
-// Sample INR prices
+
 export const products: IProduct[] = [
   {
     id: "prod_001",

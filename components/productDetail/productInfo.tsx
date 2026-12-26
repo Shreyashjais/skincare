@@ -1,0 +1,142 @@
+"use client";
+
+import { useState } from "react";
+import { ChevronDown, CircleCheck, CircleX, Heart, Minus, Plus, ShoppingBag, Star } from "lucide-react";
+import { IProductDetail } from "@/interface/productDetail";
+
+const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+
+export default function ProductInfo({ product }: { product: IProductDetail }) {
+  const [variant, setVariant] = useState(product.variants[0]);
+  const [quantity, setQuantity] = useState(1);
+  const [wishlisted, setWishlisted] = useState(false); // TODO: save to your wishlist
+
+  const addToBag = () => {
+    // TODO: connect to your cart
+    console.log("Add to bag:", { variantId: variant.id, quantity });
+  };
+
+  const sections = [
+    { title: "Benefits & Skin Types", content: <p>{product.benefits}</p> },
+    {
+      title: "Key Ingredients",
+      content: (
+        <ul className="space-y-1">
+          {product.keyIngredients.map((item) => (
+            <li key={item.name}>
+              <strong className="text-primary">{item.name}:</strong> {item.description}
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    { title: "How to Use", content: <p>{product.howToUse}</p> },
+    { title: "Full Formulation & Packaging", content: <p>{product.formulation}</p> },
+  ];
+  const [openSections, setOpenSections] = useState<number[]>([0]);
+
+const toggleSection = (index: number) =>
+  setOpenSections((current) =>
+    current.includes(index)
+      ? current.filter((item) => item !== index)
+      : [...current, index]
+  );
+
+  return (
+    <div>
+      <div className="flex justify-between gap-3 text-[11px] font-bold uppercase text-secondary">
+        <span>{product.collection} · {product.category}</span>
+        <span className="flex shrink-0 items-center gap-1">
+          <Star className="size-3 fill-current" />
+          {product.rating.toFixed(1)} ({product.reviewCount} Reviews)
+        </span>
+      </div>
+
+      <h1 className="mt-1 font-display text-3xl leading-tight sm:text-4xl">{product.name}</h1>
+      <p className="mt-2 font-display text-2xl">{inr.format(variant.price)}</p>
+      <p className="mt-4 text-sm leading-6 text-secondary">{product.longDescription}</p>
+
+      <fieldset className="mt-5">
+        <legend className="mb-2 text-xs font-bold">Select Size</legend>
+        <div className="grid grid-cols-2 gap-2">
+          {product.variants.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setVariant(item)}
+              aria-pressed={variant.id === item.id}
+              className="cursor-pointer border border-outline-variant bg-white p-3 text-left aria-pressed:border-primary aria-pressed:bg-surface-container"
+            >
+              <span className="block text-xs font-bold">{item.size} · {item.label}</span>
+              <span className="text-[11px] text-secondary">{inr.format(item.price)}</span>
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="mt-4 flex gap-2">
+        <div className="flex h-11 items-center border border-outline-variant bg-white">
+          <button type="button" aria-label="Decrease quantity" disabled={quantity === 1} onClick={() => setQuantity(quantity - 1)} className="grid h-full w-9 cursor-pointer place-items-center disabled:opacity-30">
+            <Minus className="size-3" />
+          </button>
+          <span className="w-6 text-center text-sm" aria-live="polite">{quantity}</span>
+          <button type="button" aria-label="Increase quantity" disabled={quantity === 10} onClick={() => setQuantity(quantity + 1)} className="grid h-full w-9 cursor-pointer place-items-center disabled:opacity-30">
+            <Plus className="size-3" />
+          </button>
+        </div>
+
+        <button type="button" onClick={addToBag} disabled={!variant.inStock} className="flex h-11 flex-1 cursor-pointer items-center justify-center gap-2 bg-primary text-xs font-bold text-white hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-50">
+          <ShoppingBag className="size-4" />
+          {variant.inStock ? "Add to Bag" : "Sold Out"}
+        </button>
+
+        <button type="button" onClick={() => setWishlisted(!wishlisted)} aria-label="Wishlist" aria-pressed={wishlisted} className="grid size-11 shrink-0 cursor-pointer place-items-center border border-outline-variant bg-white">
+          <Heart className={`size-4 ${wishlisted ? "fill-primary" : ""}`} />
+        </button>
+      </div>
+
+      <div className="mt-4 flex items-center gap-3 border border-outline-variant bg-surface-container p-3 text-xs">
+        {variant.inStock ? <CircleCheck className="size-4 shrink-0 text-success" /> : <CircleX className="size-4 shrink-0 text-error" />}
+        <p>
+          <strong>{variant.inStock ? "In stock" : "Out of stock"}</strong>
+          {variant.inStock && " · Ships within 24 hours. Free shipping on orders over ₹999."}
+        </p>
+      </div>
+
+    <div className="mt-5 border-t border-outline-variant">
+  {sections.map((section, index) => {
+    const isOpen = openSections.includes(index);
+
+    return (
+      <div key={section.title} className="border-b border-outline-variant">
+        <button
+          type="button"
+          onClick={() => toggleSection(index)}
+          aria-expanded={isOpen}
+          className="flex w-full cursor-pointer items-center justify-between py-3 text-left text-xs font-bold"
+        >
+          {section.title}
+          <ChevronDown
+            className={`size-4 shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+          />
+        </button>
+
+        <div
+          inert={!isOpen}
+          className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out motion-reduce:transition-none ${
+            isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div className="pb-4 text-xs leading-5 text-secondary">
+              {section.content}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  })}
+</div>
+    </div>
+  );
+}

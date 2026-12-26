@@ -7,7 +7,6 @@ import ShopBanner from "@/components/shop/shopBanner";
 import FilterPanel from "@/components/shop/filterPanel";
 import ShopToolbar from "@/components/shop/shopToolbar";
 import ProductGrid from "@/components/shop/productGrid";
-
 import { products } from "@/constants/productData";
 
 const CATEGORY_TABS = [
@@ -29,7 +28,7 @@ interface ShopPageProps {
   }>;
 }
 
-// Main page - remains a Server Component
+
 export default function ShopPage({ searchParams }: ShopPageProps) {
   return (
     <Suspense fallback={<ShopPageSkeleton />}>
@@ -38,7 +37,6 @@ export default function ShopPage({ searchParams }: ShopPageProps) {
   );
 }
 
-// Async component - handles URL parameters and filtering
 async function ShopContent({ searchParams }: ShopPageProps) {
   const {
     category = "all",
@@ -122,7 +120,6 @@ async function ShopContent({ searchParams }: ShopPageProps) {
             shown={filteredProducts.length}
             total={activeProducts.length}
           />
-
           <ProductGrid products={filteredProducts} />
         </div>
       </div>
@@ -130,12 +127,11 @@ async function ShopContent({ searchParams }: ShopPageProps) {
   );
 }
 
-// Loading fallback for prerendering and Suspense
+
 function ShopPageSkeleton() {
   return (
     <div className="animate-pulse">
       <div className="h-56 bg-[#F5F3EF]" />
-
       <div className="grid gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[220px_1fr]">
         <div className="hidden space-y-4 lg:block">
           <div className="h-6 w-32 rounded bg-gray-200" />
