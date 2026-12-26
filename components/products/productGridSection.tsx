@@ -82,7 +82,7 @@ export default function ProductGridSection({
             aria-label="Previous products"
             disabled={!canSwipe}
             onClick={() => swiper?.slidePrev()}
-            className="grid size-9 place-items-center border border-outline-variant text-primary transition-colors hover:bg-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="grid size-9 place-items-center border border-outline-variant text-primary transition-all duration-200 active:scale-95 hover:bg-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ArrowLeft size={16} strokeWidth={1.5} />
           </button>
@@ -92,7 +92,7 @@ export default function ProductGridSection({
             aria-label="Next products"
             disabled={!canSwipe}
             onClick={() => swiper?.slideNext()}
-            className="grid size-9 place-items-center border border-outline-variant text-primary transition-colors hover:bg-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="grid size-9 place-items-center border border-outline-variant text-primary transition-all duration-200 active:scale-95 hover:bg-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ArrowRight size={16} strokeWidth={1.5} />
           </button>

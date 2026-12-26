@@ -1,3 +1,4 @@
+import { Heart } from "lucide-react";
 import Link from "next/link";
 
 const COLUMNS = [
@@ -35,12 +36,15 @@ export default function Footer() {
     <footer className="border-t border-outline-variant bg-surface-container text-primary">
       <div className="grid grid-cols-2 gap-x-6 gap-y-10 px-5 py-12 md:grid-cols-3 lg:grid-cols-4 lg:px-6 lg:py-16">
         <div className="col-span-full lg:col-span-1">
-          <Link href="/" className="font-display text-2xl uppercase tracking-wide">
+          <Link
+            href="/"
+            className="font-display text-2xl uppercase tracking-wide"
+          >
             Rhode
           </Link>
           <p className="mt-3 max-w-xs text-sm text-primary-container">
-            Editorial botanical skincare crafted for barrier health and unhurried
-            daily rituals.
+            Editorial botanical skincare crafted for barrier health and
+            unhurried daily rituals.
           </p>
         </div>
 
@@ -64,8 +68,12 @@ export default function Footer() {
       </div>
 
       <div className="flex flex-col gap-2 border-t border-outline-variant px-5 py-6 text-sm text-primary-container sm:flex-row sm:items-center sm:justify-between lg:px-6 lg:py-8">
-      <p>© 2026 Skincare. All rights reserved.</p>
-        <p>India (INR ₹)</p>
+        <p>© 2026 Skincare. All rights reserved.</p>
+        <p className="flex items-center gap-1">
+          Made with
+          <Heart size={12} className="fill-current text-primary" />
+          in India
+        </p>
       </div>
     </footer>
   );

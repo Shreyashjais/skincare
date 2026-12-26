@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FaChevronDown } from "react-icons/fa";
-import { FaInbox } from "react-icons/fa6";
+import { Check, ChevronDown } from "lucide-react";
 
 type Item = {
   key: string;
@@ -24,18 +23,15 @@ export default function CustomDropdown({
   onSelect,
   selectedKey,
   disabled,
-  error
+  error,
 }: CustomDropdownProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const selectedItem = items.find((item) => item.key === selectedKey);
-  const displayLabel = selectedItem ? selectedItem.label : label;
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
     };
 
     document.addEventListener("mousedown", handleClickOutside);
@@ -43,75 +39,60 @@ export default function CustomDropdown({
   }, []);
 
   return (
-    <div ref={ref} className="relative w-full">
+    <div
+      ref={ref}
+      onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+      className="relative w-full"
+    >
       <button
         type="button"
-        onClick={() => {
-          if (disabled) return;
-          setOpen((v) => !v);
-        }}
-        className={`w-full h-10 lg:h-12 px-3 rounded-xl bg-[#fbf6f1]
-          border-2 text-left flex items-center justify-between
-          transition outline-none
-          ${
-            disabled
-              ? "opacity-50 cursor-not-allowed"
-              : "cursor-pointer"
-          }
-          ${
-            error
-              ? "border-brand focus:border-brand"
-              : "border-[#e8dfd7] hover:border-brand focus:border-brand"
-          }
-        `}
+        disabled={disabled}
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+        className={`flex h-9 w-full cursor-pointer items-center justify-between gap-2 border bg-surface px-3 text-left text-xs font-normal text-primary transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 ${
+          error ? "border-error" : open ? "border-primary" : "border-outline-variant"
+        }`}
       >
-        <span className=" text-gray-500 truncate text-xs md:text-sm">
-          {displayLabel}
-        </span>
-
-        <FaChevronDown
-          className={`text-xs md:text-sm text-gray-400 transition-transform duration-200 ${
-            open ? "rotate-180" : ""
-          }`}
+        <span className="truncate">{selectedItem?.label ?? label}</span>
+        <ChevronDown
+          className={`size-4 shrink-0 text-secondary transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         />
       </button>
 
+      {/* invisible also removes closed options from keyboard focus */}
       <div
-        className={`absolute z-50 mt-2 w-full max-h-64 overflow-y-auto
-  rounded-xl border border-gray-200 bg-[#fffffe] shadow-lg
-  transition-all duration-200 ease-out
-  ${
-    open && !disabled
-      ? "opacity-100 translate-y-0 pointer-events-auto"
-      : "opacity-0 -translate-y-2 pointer-events-none"
-  }`}
+        className={`absolute right-0 z-30 mt-1 max-h-64 w-full overflow-y-auto border border-outline-variant bg-surface py-1 shadow-lg transition-all duration-200 ${
+          open && !disabled ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
+        }`}
       >
-        {items.length > 0 ? (
-          items.map((item) => (
+        {items.length === 0 && (
+          <p className="px-3 py-4 text-center text-xs text-secondary">No data found</p>
+        )}
+
+        {items.map((item) => {
+          const isSelected = item.key === selectedKey;
+
+          return (
             <button
               key={item.key}
               type="button"
+              aria-current={isSelected || undefined}
               onClick={() => {
                 onSelect?.(item.key);
                 setOpen(false);
               }}
-              className={`w-full px-4 py-2 text-left text-sm transition cursor-pointer
-              ${
-                selectedKey === item.key
-                  ? "bg-[#f2dadf] text-brand font-medium"
-                  : "hover:bg-[rgba(184,107,120,0.08)]"
+              className={`flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-xs font-normal transition-colors ${
+                isSelected ? "bg-secondary-container font-bold" : "hover:bg-surface-container"
               }`}
             >
               {item.label}
+              {isSelected && <Check className="size-3.5 shrink-0" />}
             </button>
-          ))
-        ) : (
-          <div className="flex flex-col items-center justify-center py-6 px-4 text-gray-400">
-            <FaInbox className="text-2xl mb-2 opacity-20" />
-            <span className="text-xs font-medium">No data found</span>
-          </div>
-        )}
+          );
+        })}
       </div>
+
+      {error && <p className="mt-1 text-xs font-normal text-error">{error}</p>}
     </div>
   );
 }

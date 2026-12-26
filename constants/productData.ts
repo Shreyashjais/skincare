@@ -1,6 +1,6 @@
 import { IProduct } from "@/interface/product";
 
-
+// Sample INR prices
 export const products: IProduct[] = [
   {
     id: "prod_001",
@@ -8,8 +8,8 @@ export const products: IProduct[] = [
     name: "Botanical Barrier Serum",
     category: "Serum",
     size: "30 ml",
-    price: 68,
-    currency: "USD",
+    price: 1499,
+    currency: "INR",
     rating: 4.9,
     reviewCount: 142,
     description:
@@ -18,6 +18,9 @@ export const products: IProduct[] = [
     badge: "BESTSELLER",
     isFeatured: true,
     isActive: true,
+    concerns: ["barrier-repair", "dryness"],
+    ingredients: ["squalane"],
+    inStock: true,
   },
   {
     id: "prod_002",
@@ -25,8 +28,8 @@ export const products: IProduct[] = [
     name: "Ceramide Moisture Cream",
     category: "Moisturizer",
     size: "50 ml",
-    price: 64,
-    currency: "USD",
+    price: 1399,
+    currency: "INR",
     rating: 4.8,
     reviewCount: 98,
     description:
@@ -34,6 +37,9 @@ export const products: IProduct[] = [
     image: "/assets/cream.jpg",
     isFeatured: true,
     isActive: true,
+    concerns: ["barrier-repair", "dryness"],
+    ingredients: ["ceramides"],
+    inStock: true,
   },
   {
     id: "prod_003",
@@ -41,8 +47,8 @@ export const products: IProduct[] = [
     name: "Soothing Gel Cleanser",
     category: "Cleanser",
     size: "150 ml",
-    price: 42,
-    currency: "USD",
+    price: 899,
+    currency: "INR",
     rating: 4.9,
     reviewCount: 76,
     description:
@@ -51,6 +57,9 @@ export const products: IProduct[] = [
     badge: "NEW ARRIVAL",
     isFeatured: true,
     isActive: true,
+    concerns: ["redness"],
+    ingredients: [],
+    inStock: true,
   },
   {
     id: "prod_004",
@@ -58,8 +67,8 @@ export const products: IProduct[] = [
     name: "Mineral Daily SPF 50",
     category: "Sun Care",
     size: "50 ml",
-    price: 48,
-    currency: "USD",
+    price: 1099,
+    currency: "INR",
     rating: 4.8,
     reviewCount: 114,
     description:
@@ -67,6 +76,9 @@ export const products: IProduct[] = [
     image: "/assets/spf.jpg",
     isFeatured: true,
     isActive: true,
+    concerns: ["uv-protection"],
+    ingredients: ["zinc"],
+    inStock: true,
   },
   {
     id: "prod_005",
@@ -74,8 +86,8 @@ export const products: IProduct[] = [
     name: "Botanical Glow Toner",
     category: "Toner",
     size: "120 ml",
-    price: 38,
-    currency: "USD",
+    price: 849,
+    currency: "INR",
     rating: 4.7,
     reviewCount: 64,
     description:
@@ -84,6 +96,9 @@ export const products: IProduct[] = [
     badge: "NEW ARRIVAL",
     isFeatured: true,
     isActive: true,
+    concerns: ["dryness"],
+    ingredients: ["niacinamide"],
+    inStock: true,
   },
   {
     id: "prod_006",
@@ -91,8 +106,8 @@ export const products: IProduct[] = [
     name: "Renewal Eye Cream",
     category: "Eye Care",
     size: "15 ml",
-    price: 52,
-    currency: "USD",
+    price: 1199,
+    currency: "INR",
     rating: 4.8,
     reviewCount: 87,
     description:
@@ -100,6 +115,9 @@ export const products: IProduct[] = [
     image: "/assets/pinkBottle.jpg",
     isFeatured: false,
     isActive: true,
+    concerns: ["dryness"],
+    ingredients: ["niacinamide"],
+    inStock: false,
   },
   {
     id: "prod_007",
@@ -107,8 +125,8 @@ export const products: IProduct[] = [
     name: "Overnight Recovery Mask",
     category: "Face Mask",
     size: "75 ml",
-    price: 58,
-    currency: "USD",
+    price: 1299,
+    currency: "INR",
     rating: 4.9,
     reviewCount: 53,
     description:
@@ -117,6 +135,9 @@ export const products: IProduct[] = [
     badge: "LIMITED EDITION",
     isFeatured: true,
     isActive: true,
+    concerns: ["barrier-repair", "redness"],
+    ingredients: ["ceramides", "squalane"],
+    inStock: true,
   },
   {
     id: "prod_008",
@@ -124,8 +145,8 @@ export const products: IProduct[] = [
     name: "Daily Hydration Cleanser",
     category: "Cleanser",
     size: "100 ml",
-    price: 35,
-    currency: "USD",
+    price: 749,
+    currency: "INR",
     rating: 4.7,
     reviewCount: 91,
     description:
@@ -133,5 +154,8 @@ export const products: IProduct[] = [
     image: "/assets/bottle.jpg",
     isFeatured: false,
     isActive: true,
+    concerns: ["dryness"],
+    ingredients: [],
+    inStock: true,
   },
 ];
