@@ -5,17 +5,14 @@ import { useCallback, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Swiper as SwiperType } from "swiper";
 import { SwiperSlide } from "swiper/react";
-
 import { useRecentlyViewedStore } from "@/store/recentlyViewedStore";
 import { useJsEnabled } from "@/hooks/useJsenabled";
-
 import SectionHeader from "../general/sectionHeader";
 import ProductCard from "../products/productCard";
 import CustomSwiper from "../general/customSwiper";
 
 export default function RecentlyViewed() {
   const products = useRecentlyViewedStore((state) => state.items);
-
   const hydrated = useRecentlyViewedStore(
     (state) => state.hasHydrated
   );

@@ -55,9 +55,9 @@ export default function MobileSidebar({ isOpen, onClose, links }: Props) {
         {/* Header */}
         <div className="flex h-18 shrink-0 items-center justify-between border-b border-outline-variant/60 px-6">
           <div>
-            <span className="font-display text-lg tracking-[0.12em]">
+            <Link href="/" onClick={onClose} className="font-display text-lg tracking-[0.12em]">
               Rhode
-            </span>
+            </Link>
            
           </div>
 

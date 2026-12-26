@@ -57,7 +57,7 @@ const CustomSwiper: React.FC<CustomSwiperProps> = ({
         watchOverflow
         centeredSlidesBounds
         grabCursor
-        slidesPerView={1}
+        slidesPerView={2}
         spaceBetween={12}
         scrollbar={false}
         style={{ padding: "20px 0" }}
