@@ -147,11 +147,8 @@
     .marquee-track {
       animation: none;
     }
-
   }
-
 }
-
 
 @keyframes marquee-scroll {
   from {
@@ -162,7 +159,6 @@
   }
 }
 
-/*Before After Slider*/
 
 /* Before / After Comparison Slider */
 .comparison-range {
@@ -201,4 +197,17 @@
 
 .comparison-range:active::-webkit-slider-thumb {
   cursor: grabbing;
+}
+
+/*Antd Message*/
+.ant-message-success .anticon {
+  color: #241E18 !important;
+}
+
+.ant-message-error .anticon {
+  color: #241E18 !important;
+}
+
+.ant-message-warning .anticon {
+  color: #241E18 !important;
 }
