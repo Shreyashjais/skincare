@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Gelasio, Lato, Red_Hat_Mono } from "next/font/google";
-
+import { Suspense } from "react";
 import "./globals.css";
 import Navbar from "@/components/general/navbar";
 import Footer from "@/components/general/footer";
@@ -45,7 +45,9 @@ export default function RootLayout({
       className={`${gelasio.variable} ${lato.variable} ${redHatMono.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
-        <ScrollToTop/>
+        <Suspense fallback={null}>
+          <ScrollToTop />
+        </Suspense>
         <TopLoader/>
         <Navbar />
         <main className="flex-1">{children}</main>
