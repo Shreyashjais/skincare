@@ -41,14 +41,14 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-col gap-3 text-shadow-none sm:flex-row sm:gap-4">
             <Link
-              href="/shop/bestsellers"
+              href="/shop"
               className="rounded-sm bg-white px-8 py-4 text-center text-base font-bold text-primary hover:bg-surface-container"
             >
               Shop Bestsellers
             </Link>
 
             <Link
-              href="/shop/bundles"
+              href="/shop"
               className="rounded-sm border border-white/50 px-8 py-4 text-center text-base font-bold hover:bg-white/10"
             >
               Explore Ritual Sets

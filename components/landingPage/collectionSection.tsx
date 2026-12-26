@@ -22,7 +22,7 @@ export default function SkincareCollections() {
         />
 
         <Link
-          href="/shop/collections"
+          href="/shop"
           className="mb-1 shrink-0 border-b border-primary pb-1 font-body text-[10px] font-semibold text-primary transition-colors hover:border-accent hover:text-accent sm:text-xs"
         >
           VIEW ALL

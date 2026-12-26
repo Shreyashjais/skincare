@@ -20,7 +20,7 @@ export default function Bestsellers() {
       eyebrow="Most Loved"
       title="Bestselling Formulations"
       products={bestsellers}
-      viewAllHref="/shop/bestsellers"
+      viewAllHref="/shop"
       onAddToBag={handleAddToBag}
     />
   );

@@ -6,9 +6,9 @@ const COLUMNS = [
     title: "Shop",
     links: [
       { label: "Shop All", href: "/shop" },
-      { label: "Bestsellers", href: "/shop/bestsellers" },
+      { label: "Bestsellers", href: "/shop" },
       { label: "Collections", href: "/collections" },
-      { label: "Bundles & Gift Sets", href: "/shop/bundles" },
+      { label: "Bundles & Gift Sets", href: "/shop" },
     ],
   },
   {
