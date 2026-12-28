@@ -48,7 +48,7 @@ export default function BrandPhilosophy() {
             {philosophy.eyebrow}
           </span>
 
-          <h2 className="mt-3 font-display text-3xl font-normal leading-[1.15] tracking-tight text-primary sm:text-4xl lg:text-[40px]">
+          <h2 className="mt-3 font-display text-3xl font-normal leading-[1.15] tracking-tight text-text sm:text-4xl lg:text-[40px]">
             “{philosophy.quote}”
           </h2>
 
@@ -60,7 +60,7 @@ export default function BrandPhilosophy() {
           <div className="mt-6 grid grid-cols-1 gap-5 border-t border-outline-variant pt-5 sm:grid-cols-3 sm:gap-4">
             {principles.map((principle) => (
               <div key={principle.title}>
-                <h3 className="font-body text-[11px] font-bold text-primary sm:text-xs">
+                <h3 className="font-body text-[11px] font-bold text-text sm:text-xs">
                   {principle.title}
                 </h3>
 

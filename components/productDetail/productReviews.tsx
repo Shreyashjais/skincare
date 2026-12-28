@@ -5,7 +5,7 @@ export default function ProductReviews({ product }: { product: IProductDetail })
     <section className="mt-10 grid gap-4 border-t border-outline-variant pt-10 md:grid-cols-3">
       <div>
         <p className="text-[11px] font-bold uppercase text-secondary">Customer Reviews</p>
-        <h2 className="mt-2 font-display text-3xl">{product.rating.toFixed(1)} out of 5</h2>
+        <h2 className="mt-2 font-display text-3xl text-text">{product.rating.toFixed(1)} out of 5</h2>
         <p className="mt-2 text-xs text-secondary">{product.reviewSummary}</p>
       </div>
 

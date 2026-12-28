@@ -52,7 +52,7 @@ export default function BrandBenefits() {
               />
 
               <div className="min-w-0">
-                <h3 className="font-display text-sm font-medium leading-tight text-primary">
+                <h3 className="font-display text-sm font-medium leading-tight text-text">
                   {benefit.title}
                 </h3>
 

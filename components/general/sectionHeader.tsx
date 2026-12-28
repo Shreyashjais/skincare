@@ -15,7 +15,7 @@ export default function SectionHeader({
         {eyebrow}
       </span>
 
-      <h2 className="font-display text-[24px] leading-tight font-normal tracking-tight text-primary sm:text-[28px] lg:text-[32px]">
+      <h2 className="font-display text-[24px] leading-tight font-normal tracking-tight text-text sm:text-[28px] lg:text-[32px]">
         {title}
       </h2>
     </div>

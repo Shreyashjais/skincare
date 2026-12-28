@@ -12,13 +12,13 @@ export default function FaqAccordion({ items }: { items: { question: string; ans
         const isOpen = openIndex === index;
 
         return (
-          <div key={item.question} className="border-b border-outline-variant">
+          <div key={item.question} className="border-b border-outline-variant text-text">
             <h3>
               <button
                 type="button"
                 onClick={() => setOpenIndex(isOpen ? null : index)}
                 aria-expanded={isOpen}
-                className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left text-sm font-bold hover:text-accent"
+                className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left text-sm font-bold "
               >
                 {item.question}
                 <Plus className={`size-4 shrink-0 transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`} />

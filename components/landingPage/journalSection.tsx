@@ -43,14 +43,14 @@ export default function JournalSection() {
               The Journal
             </span>
 
-            <h2 className="mt-1 font-display text-2xl font-normal leading-tight text-primary sm:text-3xl">
+            <h2 className="mt-1 font-display text-2xl font-normal leading-tight text-text sm:text-3xl">
               Notes on Skin & Formulation
             </h2>
           </div>
 
           <Link
             href="/journal"
-            className="mb-1 shrink-0 border-b border-primary pb-1 font-body text-[10px] font-semibold text-primary transition-colors hover:border-accent hover:text-accent sm:text-xs"
+            className="mb-1 shrink-0 border-b border-primary pb-1 font-body text-[10px] font-semibold text-text transition-colors hover:border-accent hover:text-accent sm:text-xs"
           >
             Read All Articles
           </Link>
@@ -67,7 +67,7 @@ export default function JournalSection() {
                 {article.category} · {article.readTime}
               </div>
 
-              <h3 className="mt-2 font-display text-lg font-normal leading-snug text-primary sm:text-xl">
+              <h3 className="mt-2 font-display text-lg font-normal leading-snug text-text sm:text-xl">
                 {article.title}
               </h3>
 
@@ -77,7 +77,7 @@ export default function JournalSection() {
 
               <Link
                 href={`/journal/${article.slug}`}
-                className="mt-4 w-fit border-b border-primary pb-0.5 font-body text-[10px] font-semibold text-primary transition-colors hover:border-accent hover:text-accent"
+                className="mt-4 w-fit border-b border-primary pb-0.5 font-body text-[10px] font-semibold text-text transition-colors hover:border-accent hover:text-accent"
               >
                 Read Essay
               </Link>

@@ -21,8 +21,8 @@ export default function Hero() {
         aria-hidden="true"
         className="absolute inset-0 size-full object-cover object-[65%_center] lg:object-center"
       />
-      <div className="absolute inset-0 bg-primary/30" />
-      <div className="absolute inset-0 bg-linear-to-t from-primary/90 via-primary/40 to-transparent lg:bg-linear-to-r lg:from-primary/85 lg:via-primary/50" />
+      <div className="absolute inset-0 bg-text/40" />
+      <div className="absolute inset-0 bg-linear-to-t from-text/65 via-text/20 to-transparent lg:bg-linear-to-r lg:from-text/55 lg:via-text/15 lg:to-transparent" />
       <div className="relative flex flex-1 flex-col justify-end gap-6 px-5 pb-6 pt-16 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:py-12">
         <div className="max-w-4xl [text-shadow:0_2px_12px_rgb(36_30_24/0.5)] lg:self-center">
           <p className="text-sm font-bold uppercase lg:text-base">
@@ -35,14 +35,14 @@ export default function Hero() {
           </h1>
 
           <p className="mt-5 hidden max-w-2xl text-lg leading-8 sm:block lg:text-xl">
-            Cold-pressed botanical lipids and bio-identical ceramides
-            formulated in small batches to restore calm, lasting hydration.
+            Cold-pressed botanical lipids and bio-identical ceramides formulated
+            in small batches to restore calm, lasting hydration.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 text-shadow-none sm:flex-row sm:gap-4">
             <Link
               href="/shop"
-              className="rounded-sm bg-white px-8 py-4 text-center text-base font-bold text-primary hover:bg-surface-container"
+              className="rounded-sm bg-white px-8 py-4 text-center text-base font-bold text-text hover:bg-surface-container"
             >
               Shop Bestsellers
             </Link>
@@ -55,7 +55,7 @@ export default function Hero() {
             </Link>
           </div>
         </div>
-        <div className="flex w-full gap-4 rounded-sm bg-white p-3 text-primary sm:max-w-md lg:w-100 lg:shrink-0 lg:p-4">
+        <div className="flex w-full gap-4 rounded-sm bg-white p-3 text-text sm:max-w-md lg:w-100 lg:shrink-0 lg:p-4">
           <Image
             src="/assets/serum.jpg"
             alt="Botanical Barrier Serum bottle"

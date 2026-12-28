@@ -34,19 +34,19 @@ export default function FaqPage() {
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 lg:py-14">
       <header className="text-center">
         <p className="text-[11px] font-bold uppercase text-secondary">Support</p>
-        <h1 className="mt-1 font-display text-3xl sm:text-4xl">Frequently Asked Questions</h1>
+        <h1 className="mt-1 font-display text-3xl sm:text-4xl text-text">Frequently Asked Questions</h1>
         <p className="mt-3 text-sm text-secondary">Answers about orders, products and returns.</p>
       </header>
 
       {GROUPS.map((group) => (
         <section key={group.title} className="mt-10">
-          <h2 className="mb-3 font-display text-xl">{group.title}</h2>
+          <h2 className="mb-3 font-display text-xl text-text">{group.title}</h2>
           <FaqAccordion items={group.items} />
         </section>
       ))}
 
       <div className="mt-12 border border-outline-variant bg-surface-container p-6 text-center">
-        <p className="font-display text-xl">Still have a question?</p>
+        <p className="font-display text-xl text-text">Still have a question?</p>
         <Link href="mailto:concierge@skincare-studio.com" className="mt-4 inline-block bg-primary px-6 py-3 text-xs font-bold text-white hover:bg-primary-container">
           Email Us
         </Link>

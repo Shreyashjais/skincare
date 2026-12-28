@@ -86,12 +86,12 @@ export default function BarrierRecovery() {
             </div>
 
             {/* Before Label */}
-            <span className="pointer-events-none absolute left-2 top-2 z-10 bg-surface px-2 py-1 font-body text-[9px] font-semibold uppercase tracking-wide text-primary sm:left-3 sm:top-3">
+            <span className="pointer-events-none absolute left-2 top-2 z-10 bg-surface px-2 py-1 font-body text-[9px] font-semibold uppercase tracking-wide text-text sm:left-3 sm:top-3">
               Day 1 · Before
             </span>
 
             {/* After Label */}
-            <span className="pointer-events-none absolute right-2 top-2 z-10 bg-surface px-2 py-1 font-body text-[9px] font-semibold uppercase tracking-wide text-primary sm:right-3 sm:top-3">
+            <span className="pointer-events-none absolute right-2 top-2 z-10 bg-surface px-2 py-1 font-body text-[9px] font-semibold uppercase tracking-wide text-text sm:right-3 sm:top-3">
               Week 4 · After
             </span>
 
@@ -137,7 +137,7 @@ export default function BarrierRecovery() {
             {study.eyebrow}
           </span>
 
-          <h2 className="mt-2 font-display text-2xl font-normal leading-tight tracking-[-0.02em] text-primary sm:text-3xl lg:text-[32px]">
+          <h2 className="mt-2 font-display text-2xl font-normal leading-tight tracking-[-0.02em] text-text sm:text-3xl lg:text-[32px]">
             {study.title}
           </h2>
 
@@ -149,7 +149,7 @@ export default function BarrierRecovery() {
           <div className="mt-5 grid grid-cols-3 border-t border-outline-variant pt-4">
             {results.map((result) => (
               <div key={result.value} className="pr-2 sm:pr-4">
-                <span className="font-display text-2xl font-normal leading-none text-primary sm:text-3xl">
+                <span className="font-display text-2xl font-normal leading-none text-text sm:text-3xl">
                   {result.value}
                 </span>
                 <p className="mt-2 font-body text-[9px] leading-[1.6] text-secondary sm:text-[10px]">

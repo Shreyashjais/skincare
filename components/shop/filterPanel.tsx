@@ -25,7 +25,7 @@ export default function FilterPanel() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-bold">Filter By</h2>
+        <h2 className="text-sm font-bold text-text">Filter By</h2>
         <button type="button" onClick={reset} className="text-xs text-secondary underline">
           Reset
         </button>
@@ -33,17 +33,17 @@ export default function FilterPanel() {
 
       {FILTER_GROUPS.map((group) => (
         <fieldset key={group.key} className="border-b border-outline-variant py-4 last:border-0">
-          <legend className="float-left mb-2 w-full text-[11px] font-bold uppercase text-secondary">
+          <legend className="float-left mb-2 w-full text-[11px] font-bold uppercase text-text">
             {group.title}
           </legend>
 
           {group.options.map((option) => (
-            <label key={option.value} className="flex w-full cursor-pointer items-center gap-2 py-1.5 text-sm lg:py-1 lg:text-xs">
+            <label key={option.value} className="flex w-full text-text cursor-pointer items-center gap-2 py-1.5 text-sm lg:py-1 lg:text-xs">
               <input
                 type="checkbox"
                 checked={selected(group.key).includes(option.value)}
                 onChange={() => toggle(group.key, option.value)}
-                className="size-4 accent-primary cursor-pointer"
+                className="size-4 accent-primary text-text cursor-pointer"
               />
               {option.label}
             </label>

@@ -45,7 +45,7 @@ export default function ProductGridSection({
         <SectionHeader eyebrow={eyebrow} title={title} />
         <Link
           href={viewAllHref}
-          className="mb-1 shrink-0 border-b border-primary pb-1 font-body text-[11px] font-semibold uppercase tracking-[0.08em] text-primary transition-colors hover:text-accent hover:border-accent sm:text-xs"
+          className="mb-1 shrink-0 border-b border-primary pb-1  font-body text-[11px] font-semibold uppercase tracking-[0.08em] text-text transition-colors hover:text-accent hover:border-accent sm:text-xs"
         >
           View All
         </Link>

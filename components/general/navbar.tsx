@@ -1,23 +1,43 @@
+
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
-import { Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
+import { usePathname } from "next/navigation";
+import {
+  Heart,
+  Menu,
+  Search,
+  ShoppingBag,
+  User,
+} from "lucide-react";
+
 import MobileSidebar from "./mobileSidebar";
+import ProductSearchModal from "../landingPage/productSearchModal";
 
 const NAV_LINKS = [
   { label: "Shop", href: "/shop" },
   { label: "Collections", href: "/collections" },
-  { label: "Ingredients", href: "/ingredients" },
+  { label: "Categories", href: "/categories" },
   { label: "Journal", href: "/journal" },
   { label: "About", href: "/about" },
 ];
 
 const iconButton =
-  "relative grid size-10 place-items-center rounded-full transition-colors hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-accent";
+  "relative grid size-10 place-items-center rounded-full text-text transition-colors hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-accent";
 
-export default function Navbar({ cartCount = 2 }: { cartCount?: number }) {
+export default function Navbar({
+  cartCount = 2,
+}: {
+  cartCount?: number;
+}) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+
+  const pathname = usePathname();
+
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <>
@@ -45,7 +65,12 @@ export default function Navbar({ cartCount = 2 }: { cartCount?: number }) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-sm font-bold transition-colors hover:text-accent"
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className={`text-sm font-bold transition-colors ${
+                    isActive(link.href)
+                      ? "text-primary"
+                      : "text-text hover:text-primary"
+                  }`}
                 >
                   {link.label}
                 </Link>
@@ -55,35 +80,60 @@ export default function Navbar({ cartCount = 2 }: { cartCount?: number }) {
 
           <Link
             href="/"
-            className="font-display text-xl uppercase tracking-[0.12em] lg:text-2xl"
+            className="font-display text-text text-xl uppercase tracking-[0.12em] lg:text-2xl"
           >
             Rhode
           </Link>
 
           <div className="flex items-center justify-end gap-1 lg:gap-3">
-            <Link href="/search" aria-label="Search" className={iconButton}>
+            <button
+              type="button"
+              onClick={() => setIsSearchOpen(true)}
+              aria-label="Search products"
+              aria-haspopup="dialog"
+              className={iconButton}
+            >
               <Search className="size-5" />
-            </Link>
+            </button>
+
             <Link
               href="/account"
               aria-label="Account"
-              className={`${iconButton} max-lg:hidden`}
+              aria-current={isActive("/account") ? "page" : undefined}
+              className={`${iconButton} max-lg:hidden ${
+                isActive("/account")
+                  ? "bg-surface-container text-primary"
+                  : ""
+              }`}
             >
               <User className="size-5" />
             </Link>
+
             <Link
               href="/wishlist"
               aria-label="Wishlist"
-              className={`${iconButton} max-lg:hidden`}
+              aria-current={isActive("/wishlist") ? "page" : undefined}
+              className={`${iconButton} max-lg:hidden ${
+                isActive("/wishlist")
+                  ? "bg-surface-container text-primary"
+                  : ""
+              }`}
             >
               <Heart className="size-5" />
             </Link>
+
             <Link
               href="/cart"
               aria-label={`Bag, ${cartCount} items`}
-              className={iconButton}
+              aria-current={isActive("/cart") ? "page" : undefined}
+              className={`${iconButton} ${
+                isActive("/cart")
+                  ? "bg-surface-container text-primary"
+                  : ""
+              }`}
             >
               <ShoppingBag className="size-5" />
+
               {cartCount > 0 && (
                 <span className="absolute right-0 top-0 grid size-4.5 place-items-center rounded-full bg-primary text-[10px] font-bold text-surface">
                   {cartCount}
@@ -98,6 +148,11 @@ export default function Navbar({ cartCount = 2 }: { cartCount?: number }) {
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         links={NAV_LINKS}
+      />
+
+      <ProductSearchModal
+        open={isSearchOpen}
+        onClose={() => setIsSearchOpen(false)}
       />
     </>
   );

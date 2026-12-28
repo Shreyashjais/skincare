@@ -13,7 +13,7 @@ export default function CategoryCard({
 }: CategoryCardProps) {
   return (
     <Link
-      href={`/shop/category/${category.category_id}`}
+      href={`/shop`}
       className="group block h-full border border-outline-variant/70 bg-white p-2.5 transition-colors hover:border-accent"
     >
       <div className="relative aspect-square overflow-hidden bg-surface-container">
@@ -26,7 +26,7 @@ export default function CategoryCard({
         />
       </div>
       <div className="mt-2">
-        <h3 className="font-body text-[11px] font-semibold text-primary transition-colors group-hover:text-accent sm:text-xs">
+        <h3 className="font-body text-[11px] font-semibold text-text transition-colors sm:text-xs">
           {category.name}
         </h3>
 

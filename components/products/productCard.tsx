@@ -5,20 +5,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { Heart, Star } from "lucide-react";
 import { message } from "antd";
-
 import { IProduct } from "@/interface/product";
 import { useJsEnabled } from "@/hooks/useJsenabled";
 import { useWishlistStore } from "@/store/useWishlistStore";
 
 interface ProductCardProps {
   product: IProduct;
-  onAddToBag: (product: IProduct) => void;
+ 
   actionLabel?: string;
 }
 
 export default function ProductCard({
   product,
-  onAddToBag,
+
   actionLabel = "Add to Bag",
 }: ProductCardProps) {
   const isClient = useJsEnabled();
@@ -102,7 +101,7 @@ export default function ProductCard({
           </div>
 
           <Link href={`/product/${product.slug}`}>
-            <h3 className="mt-1 line-clamp-1 font-display text-sm font-medium transition-colors group-hover:text-accent sm:text-base">
+            <h3 className="mt-1 line-clamp-1 font-display text-sm font-medium transition-colors text-text sm:text-base">
               {product.name}
             </h3>
           </Link>
@@ -112,7 +111,7 @@ export default function ProductCard({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant/60 px-2.5 py-2 sm:px-3 sm:py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t text-text border-outline-variant/60 px-2.5 py-2 sm:px-3 sm:py-2.5">
           <span className="text-xs font-bold sm:text-sm">
             {price}
           </span>
@@ -120,7 +119,7 @@ export default function ProductCard({
           <button
             type="button"
             disabled={!available}
-            onClick={() => onAddToBag(product)}
+            onClick={() => console.log(product)}
             className="shrink-0 bg-primary px-3 py-2 text-[10px] font-bold text-white transition-colors hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-[11px]"
           >
             {available ? actionLabel : "Sold Out"}

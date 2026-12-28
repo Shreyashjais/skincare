@@ -35,7 +35,7 @@ export default function IngredientScience() {
 
           <Link
             href="/ingredients"
-            className="mb-1 shrink-0 border-b border-primary pb-1 font-body text-[10px] font-semibold text-primary transition-colors hover:border-accent hover:text-accent sm:text-xs"
+            className="mb-1 shrink-0 border-b border-primary pb-1 font-body text-[10px] font-semibold text-text transition-colors hover:border-accent hover:text-accent sm:text-xs"
           >
             Explore Ingredient Glossary
           </Link>
@@ -50,7 +50,7 @@ export default function IngredientScience() {
                 {ingredient.concentration}
               </span>
 
-              <h3 className="mt-2 font-display text-base font-normal leading-snug text-primary sm:text-lg">
+              <h3 className="mt-2 font-display text-base font-normal leading-snug text-text sm:text-lg">
                 {ingredient.name}
               </h3>
 

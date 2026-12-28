@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-
 import { useJsEnabled } from "@/hooks/useJsenabled";
 import { IProduct } from "@/interface/product";
 import { useWishlistStore } from "@/store/useWishlistStore";
@@ -26,7 +25,7 @@ export default function WishlistView() {
 
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="font-display text-3xl leading-tight sm:text-4xl">Saved Formulations</h1>
+            <h1 className="font-display text-3xl leading-tight sm:text-4xl text-text">Saved Formulations</h1>
             <p className="mt-2 max-w-lg text-sm leading-6 text-secondary">
               Curate your daily barrier ritual and move saved essentials directly to your shopping bag.
             </p>

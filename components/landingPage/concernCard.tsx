@@ -11,7 +11,7 @@ interface ConcernCardProps {
 export default function ConcernCard({ concern }: ConcernCardProps) {
   return (
     <Link
-      href={`/shop/concerns/${concern.concern_id}`}
+      href={`/shop`}
       className="group flex h-full min-h-87.5 flex-col overflow-hidden border border-outline-variant/70 bg-surface transition-colors hover:border-accent"
     >
       <div className="relative aspect-[1/1.05] w-full shrink-0 overflow-hidden bg-surface-container">
@@ -24,13 +24,13 @@ export default function ConcernCard({ concern }: ConcernCardProps) {
         />
       </div>
       <div className="flex flex-1 flex-col p-3 sm:p-3.5">
-        <h3 className="line-clamp-2 min-h-11 font-display text-base font-normal leading-snug text-primary transition-colors group-hover:text-accent sm:text-lg">
+        <h3 className="line-clamp-2 min-h-11 font-display text-base font-normal leading-snug text-text transition-colors  sm:text-lg">
           {concern.title}
         </h3>
         <p className="mt-1.5 line-clamp-3 min-h-[3.3rem] font-body text-[10px] leading-[1.6] text-secondary sm:text-[11px]">
           {concern.description}
         </p>
-        <div className="mt-auto flex items-center gap-1.5 border-t border-outline-variant/60 pt-3 font-body text-[10px] font-semibold uppercase tracking-wide text-primary">
+        <div className="mt-auto flex items-center gap-1.5 border-t border-outline-variant/60 pt-3 font-body text-[10px] font-semibold uppercase tracking-wide text-text">
           <span>{concern.productCount} Products</span>
           <ArrowRight
             size={13}

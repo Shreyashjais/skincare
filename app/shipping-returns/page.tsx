@@ -40,7 +40,7 @@ export default function ShippingPage() {
     {RATES.map((row) => (
       <div key={row.tier} className="space-y-3 p-4">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-xs font-bold text-primary">
+          <h3 className="text-xs font-bold text-text">
             {row.tier}
           </h3>
 

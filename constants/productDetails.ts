@@ -93,6 +93,30 @@ const details: Record<string, Extra> = {
     formulation: "100 ml bottle.",
     pairsWith: ["botanical-glow-toner", "ceramide-moisture-cream"],
   },
+  "essential-travel-skincare-kit": {
+  collection: "Travel & Gift Sets",
+  longDescription:
+    "A thoughtfully curated three-step skincare ritual featuring cleansing, hydration, and barrier care essentials.",
+  benefits:
+    "A convenient skincare routine designed to keep skin cleansed, hydrated, and comfortable while travelling.",
+  keyIngredients: [
+    ing("Squalane", "Helps soften and replenish the skin."),
+    ing("Ceramides", "Support the skin's moisture barrier."),
+  ],
+  howToUse:
+    "Start with the cleanser, follow with the serum, and finish with the moisturiser.",
+  formulation: "Three-piece skincare set.",
+  images: [
+    "/assets/ritual-set.jpg",
+    "/assets/beautySet.jpg",
+    "/assets/set.jpg",
+  ],
+  pairsWith: [
+    "botanical-barrier-serum",
+    "ceramide-moisture-cream",
+    "soothing-gel-cleanser",
+  ],
+},
 };
 
 export function getProductDetail(slug: string): IProductDetail | undefined {

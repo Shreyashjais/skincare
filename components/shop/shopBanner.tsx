@@ -21,7 +21,7 @@ export default function ShopBanner({
 
       <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
         <div>
-          <h1 className="font-display text-3xl leading-tight sm:text-4xl">{title}</h1>
+          <h1 className="font-display text-3xl leading-tight sm:text-4xl text-text">{title}</h1>
           <p className="mt-2 max-w-md text-sm leading-6 text-secondary">{description}</p>
         </div>
 

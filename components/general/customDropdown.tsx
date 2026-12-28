@@ -49,11 +49,11 @@ export default function CustomDropdown({
         disabled={disabled}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className={`flex h-9 w-full cursor-pointer items-center justify-between gap-2 border bg-surface px-3 text-left text-xs font-normal text-primary transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 ${
+        className={`flex h-9 w-full cursor-pointer items-center justify-between gap-2 border  px-3 text-left text-xs font-normal text-text transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 ${
           error ? "border-error" : open ? "border-primary" : "border-outline-variant"
         }`}
       >
-        <span className="truncate">{selectedItem?.label ?? label}</span>
+        <span className="truncate text-text">{selectedItem?.label ?? label}</span>
         <ChevronDown
           className={`size-4 shrink-0 text-secondary transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         />

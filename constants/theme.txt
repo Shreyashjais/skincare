@@ -1,0 +1,81 @@
+
+THEME 1
+@theme static {
+  /* Typography */
+  --font-display: var(--font-gelasio), serif;
+  --font-body: var(--font-lato), sans-serif;
+  --font-mono: var(--font-red-hat-mono), monospace;
+  /* Shared text colour */
+  --color-text: #241E18;
+  /* Primary */
+  --color-primary: #241E18;
+  --color-primary-container: #3A332C;
+
+  /* Secondary */
+  --color-secondary: #59614D;
+  --color-secondary-container: #DBE3C9;
+
+  /* Tertiary */
+  --color-tertiary: #2E1B01;
+  --color-tertiary-container: #473011;
+
+  /* Accent */
+  --color-accent: #9A7B56;
+
+  /* Surfaces */
+  --color-background: #FBF9F5;
+  --color-surface: #FBF9F5;
+  --color-surface-bright: #FBF9F5;
+  --color-surface-container: #EFEFEA;
+
+  /* Outline */
+  --color-outline: #7E766E;
+  --color-outline-variant: #CFC5BC;
+
+  /* Semantic */
+  --color-success: #3B5E44;
+  --color-warning: #BA5A19;
+  --color-error: #BA1A1A;
+  --color-error-container: #FFDAD6;
+
+  /* Inverse */
+  --color-inverse-primary: #D0C4BA;
+  --color-inverse-surface: #30312F;
+}
+
+THEME 2
+@theme static {
+  /* Typography */
+  --font-display: var(--font-gelasio), serif;
+  --font-body: var(--font-lato), sans-serif;
+  --font-mono: var(--font-red-hat-mono), monospace;
+  /* Shared text colour */
+  --color-text: #241E18;
+  --color-primary: #762D43;
+  --color-primary-container: #542333;
+
+  --color-secondary: #765F60;
+  --color-secondary-container: #F1DDE1;
+
+  --color-tertiary: #613B35;
+  --color-tertiary-container: #F3E2DA;
+
+  --color-accent: #A64D65;
+
+  --color-background: #FFF8F5;
+  --color-surface: #FFF8F5;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-container: #F8E9E9;
+
+  --color-outline: #897477;
+  --color-outline-variant: #E5D2D5;
+
+  --color-success: #3B6B50;
+  --color-warning: #BA671F;
+  --color-error: #BA354B;
+  --color-error-container: #FCE1E5;
+
+  --color-inverse-primary: #F2B7C7;
+  --color-inverse-surface: #35242A;
+}
+

@@ -33,7 +33,7 @@ export default function RitualBenefits() {
             The Skincare Standard
           </span>
 
-          <h2 className="mt-2 font-display text-2xl font-normal leading-tight text-primary sm:text-3xl">
+          <h2 className="mt-2 font-display text-2xl font-normal leading-tight text-text sm:text-3xl">
             Rituals You Look Forward To
           </h2>
 
@@ -48,7 +48,7 @@ export default function RitualBenefits() {
                 </span>
 
                 <div>
-                  <h3 className="font-display text-sm font-semibold text-primary sm:text-base">
+                  <h3 className="font-display text-sm font-semibold text-text sm:text-base">
                     {benefit.title}
                   </h3>
 

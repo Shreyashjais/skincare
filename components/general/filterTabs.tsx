@@ -49,7 +49,7 @@ export default function FilterTabs({
             className={`shrink-0 rounded-full border px-4 py-2 text-xs font-bold tracking-wide transition-colors ${
               isActive
                 ? "border-primary bg-primary text-white"
-                : "border-outline-variant bg-white text-primary "
+                : "border-outline-variant bg-white text-text "
             }`}
           >
             {tab.label}
