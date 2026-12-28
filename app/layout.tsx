@@ -48,7 +48,10 @@ export default function RootLayout({
           <ScrollToTop />
         </Suspense>
         <TopLoader />
-        <Navbar />
+       <Suspense fallback={<div className="h-20" />}>
+  <Navbar />
+</Suspense>
+
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

@@ -13,14 +13,16 @@ import JournalSection from "@/components/landingPage/journalSection";
 import NewsletterSection from "@/components/landingPage/newsLetter";
 import RitualBenefits from "@/components/landingPage/ritualBenefits";
 import StudioGallery from "@/components/landingPage/studioGallery";
+import TrendingProducts from "@/components/landingPage/trendingProducts";
 
 export default function Home() {
   return (
     <div className="">
-      <Hero />
-      <BrandBenefits />
-      <Bestsellers />
+      <Hero/>
+      <BrandBenefits/>
+      <Bestsellers/>
       <CategoryMarquee />
+      <TrendingProducts/>
       <SkincareCollections/>
       <FeaturedBundle />
       <ConcernMarquee />

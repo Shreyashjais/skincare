@@ -1,12 +1,19 @@
 import Image from "next/image";
+import Breadcrumbs from "../general/breadCrumb";
 
 export default function OurStory() {
   return (
     <section className="relative overflow-hidden border-b border-outline-variant bg-surface-container px-4 py-10 sm:px-6 lg:py-14">
       <div className="relative mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2 lg:gap-10">
         <div>
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "About" },
+            ]}
+          />
           <p className="text-[11px] font-bold uppercase text-secondary">
-            Our Story · Est. 2022
+            Our Story · Est. 2026
           </p>
           <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl text-text">
             Quiet Formulations <br className="hidden sm:block" />

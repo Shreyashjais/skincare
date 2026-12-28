@@ -16,7 +16,7 @@ interface ProductGridSectionProps {
   title: string;
   products: IProduct[];
   viewAllHref: string;
-  onAddToBag: (product: IProduct) => void;
+ 
 }
 
 export default function ProductGridSection({
@@ -24,7 +24,6 @@ export default function ProductGridSection({
   title,
   products,
   viewAllHref,
-  onAddToBag,
 }: ProductGridSectionProps) {
   const isJsEnabled = useJsEnabled();
 
@@ -58,7 +57,7 @@ export default function ProductGridSection({
           >
             {products.map((product) => (
               <SwiperSlide key={product.id} className="h-auto">
-                <ProductCard product={product} onAddToBag={onAddToBag} />
+                <ProductCard product={product} />
               </SwiperSlide>
             ))}
           </CustomSwiper>
@@ -68,7 +67,7 @@ export default function ProductGridSection({
               <ProductCard
                 key={product.id}
                 product={product}
-                onAddToBag={onAddToBag}
+              
               />
             ))}
           </div>

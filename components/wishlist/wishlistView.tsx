@@ -66,7 +66,6 @@ export default function WishlistView() {
                 key={product.id}
                 product={product}
                 actionLabel="Move to Bag"
-                onAddToBag={(item) => addToBag([item])}
               />
             ))}
           </div>

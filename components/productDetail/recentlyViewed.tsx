@@ -51,9 +51,7 @@ export default function RecentlyViewed() {
               <SwiperSlide key={product.id} className="h-auto">
                 <ProductCard
                   product={product}
-                  onAddToBag={(item) =>
-                    console.log("Add to bag:", item.id)
-                  }
+                
                 />
               </SwiperSlide>
             ))}
@@ -64,9 +62,7 @@ export default function RecentlyViewed() {
               <ProductCard
                 key={product.id}
                 product={product}
-                onAddToBag={(item) =>
-                  console.log("Add to bag:", item.id)
-                }
+              
               />
             ))}
           </div>

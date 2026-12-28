@@ -1,6 +1,5 @@
 import { categories } from "@/constants/categoryData";
 import { concerns } from "@/constants/concernData";
-
 import SectionHeader from "@/components/general/sectionHeader";
 import CategoryCard from "../landingPage/categoryCard";
 import ConcernCard from "../landingPage/concernCard";
@@ -35,7 +34,6 @@ export default function CategorySections() {
         </div>
       </section>
 
-      {/* Shop by Skin Concern */}
       <section className="bg-background px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
         <div className="mb-6">
           <SectionHeader
