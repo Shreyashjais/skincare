@@ -4,7 +4,7 @@ interface ShopBannerProps {
   breadcrumb?: ReactNode;
   title: string;
   description: string;
-  productCount: number;
+  productCount?: number;
   children?: ReactNode; 
 }
 
@@ -25,9 +25,11 @@ export default function ShopBanner({
           <p className="mt-2 max-w-md text-sm leading-6 text-secondary">{description}</p>
         </div>
 
-        <p className="shrink-0 text-xs font-bold" role="status">
+       {
+        productCount && <p className="shrink-0 text-xs font-bold" role="status">
           {productCount} {productCount === 1 ? "Product" : "Products"}
         </p>
+       } 
       </div>
 
       {children && <div className="-mx-1 mt-4">{children}</div>}

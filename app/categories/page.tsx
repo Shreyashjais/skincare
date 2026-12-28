@@ -1,9 +1,24 @@
+import CategorySections from "@/components/categories/categorySection";
+import Breadcrumbs from "@/components/general/breadCrumb";
+import ShopBanner from "@/components/shop/shopBanner";
 
-
-function page() {
+export default function CategoriesPage() {
   return (
-    <div>page</div>
-  )
-}
+    <>
+      <ShopBanner
+        breadcrumb={
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Categories" },
+            ]}
+          />
+        }
+        title="Explore by Category"
+        description="Discover skincare essentials curated for every step of your daily routine."
+      />
 
-export default page
+      <CategorySections/>
+    </>
+  );
+}
