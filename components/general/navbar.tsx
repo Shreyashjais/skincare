@@ -14,6 +14,7 @@ import {
 
 import MobileSidebar from "./mobileSidebar";
 import ProductSearchModal from "../landingPage/productSearchModal";
+import { useCartStore } from "@/store/useCartStore";
 
 const NAV_LINKS = [
   { label: "Shop", href: "/shop" },
@@ -26,15 +27,14 @@ const NAV_LINKS = [
 const iconButton =
   "relative grid size-10 place-items-center rounded-full text-text transition-colors hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-accent";
 
-export default function Navbar({
-  cartCount = 2,
-}: {
-  cartCount?: number;
-}) {
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const pathname = usePathname();
+  const cartCount = useCartStore((state) =>
+    state.items.reduce((total, item) => total + item.quantity, 0)
+  );
 
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
@@ -42,8 +42,8 @@ export default function Navbar({
   return (
     <>
       <p className="bg-primary px-4 py-2 text-center text-[11px] font-bold uppercase leading-4 text-surface sm:text-xs">
-        Complimentary shipping on orders over ₹999 · Receive two botanical
-        barrier samples with every ritual
+        Free shipping on orders above ₹1,000 · Complimentary freebies on
+        orders above ₹2,000
       </p>
 
       <header className="sticky top-0 z-40 border-b border-outline-variant bg-surface">

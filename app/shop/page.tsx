@@ -15,7 +15,7 @@ const CATEGORY_TABS = [
   { label: "Serums & Oils", value: "serums-oils", category: "Serum" },
   { label: "Moisturizers", value: "moisturizers", category: "Moisturizer" },
   { label: "Sun Care", value: "sun-care", category: "Sun Care" },
-  { label: "Sets & Travel", value: "sets-travel", category: "Set" },
+  { label: "Sets & Travel", value: "sets-travel", category: "Gift Set" },
 ];
 
 interface ShopPageProps {
@@ -27,7 +27,6 @@ interface ShopPageProps {
     sort?: string;
   }>;
 }
-
 
 export default function ShopPage({ searchParams }: ShopPageProps) {
   return (
@@ -59,9 +58,34 @@ async function ShopContent({ searchParams }: ShopPageProps) {
       .split(",")
       .some((value) => values.includes(value));
 
+
   const activeProducts = products.filter(
-    (product) => product.isActive
+    (product) => product.isActive && !product.isFreebie
   );
+
+
+  const getAvailableVariants = (product: (typeof products)[number]) =>
+    product.variants.filter((variant) => variant.inStock);
+
+  const getLowestPrice = (product: (typeof products)[number]) => {
+    const availableVariants = getAvailableVariants(product);
+
+    if (availableVariants.length === 0) return Infinity;
+
+    return Math.min(
+      ...availableVariants.map((variant) => variant.priceAfterDiscount)
+    );
+  };
+
+  const getHighestPrice = (product: (typeof products)[number]) => {
+    const availableVariants = getAvailableVariants(product);
+
+    if (availableVariants.length === 0) return 0;
+
+    return Math.max(
+      ...availableVariants.map((variant) => variant.priceAfterDiscount)
+    );
+  };
 
   const filteredProducts = activeProducts
     .filter(
@@ -70,15 +94,18 @@ async function ShopContent({ searchParams }: ShopPageProps) {
           product.category === selected?.category) &&
         matches(concern, product.concerns) &&
         matches(ingredient, product.ingredients) &&
-        (stock !== "in" || product.inStock)
+        (
+          stock !== "in" ||
+          getAvailableVariants(product).length > 0
+        )
     )
     .sort((a, b) => {
       if (sort === "price-asc") {
-        return a.price - b.price;
+        return getLowestPrice(a) - getLowestPrice(b);
       }
 
       if (sort === "price-desc") {
-        return b.price - a.price;
+        return getHighestPrice(b) - getHighestPrice(a);
       }
 
       if (sort === "rating") {
@@ -120,6 +147,7 @@ async function ShopContent({ searchParams }: ShopPageProps) {
             shown={filteredProducts.length}
             total={activeProducts.length}
           />
+
           <ProductGrid products={filteredProducts} />
         </div>
       </div>
@@ -127,11 +155,11 @@ async function ShopContent({ searchParams }: ShopPageProps) {
   );
 }
 
-
 function ShopPageSkeleton() {
   return (
     <div className="animate-pulse">
       <div className="h-56 bg-[#F5F3EF]" />
+
       <div className="grid gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[220px_1fr]">
         <div className="hidden space-y-4 lg:block">
           <div className="h-6 w-32 rounded bg-gray-200" />

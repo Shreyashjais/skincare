@@ -30,29 +30,42 @@ export interface IProductVariant {
   id: string;
   size: string;
   label: string;
+
+  // Variant pricing
   price: number;
-  originalPrice?: number;
+  priceAfterDiscount: number;
+  percentOff: number;
+
+  // Variant availability
   inStock: boolean;
   stockQuantity?: number;
 }
 
 export interface IProduct {
+  // Product identity
   id: string;
   slug: string;
   name: string;
   category: ProductCategory;
-  size: string;
-  price: number;
   currency: "INR";
+
+  // Product information
   rating: number;
   reviewCount: number;
   description: string;
   image: string;
+
+  // Product classification
   badge?: ProductBadge;
   isFeatured: boolean;
   isActive: boolean;
   concerns: SkinConcern[];
   ingredients: KeyIngredient[];
-  inStock: boolean;
+
+  // Product variants
   variants: IProductVariant[];
+
+  // Freebie configuration
+  isFreebie?: boolean;
+  minimumCartValue?: number;
 }

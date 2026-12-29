@@ -1,22 +1,14 @@
 
-"use client";
-
-import { IProduct, IProductVariant } from "@/interface/product";
-
-
+import type { IProduct, IProductVariant } from "@/interface/product";
 import { create } from "zustand";
 import {
   persist,
   createJSONStorage,
 } from "zustand/middleware";
 
-// ============================================
-// TYPES
-// ============================================
-
 export interface ICartItem {
   product: IProduct;
-  variant: IProductVariant | null;
+  variant: IProductVariant;
   quantity: number;
   addedAt: string;
 }
@@ -24,7 +16,9 @@ export interface ICartItem {
 export interface ICartSummary {
   totalItems: number;
   uniqueItems: number;
+  originalSubtotal: number;
   subtotal: number;
+  productDiscount: number;
   discount: number;
   tax: number;
   shipping: number;
@@ -40,125 +34,124 @@ export interface ICartCoupon {
 interface ICartStore {
   items: ICartItem[];
   coupon: ICartCoupon | null;
+  selectedFreebie: IProduct | null;
   isHydrated: boolean;
 
-  // Cart actions
   addToCart: (
     product: IProduct,
-    variant?: IProductVariant,
-    quantity?: number
+    variant: IProductVariant,
+    quantity?: number,
   ) => boolean;
 
   removeFromCart: (
     productId: string,
-    variantId?: string
+    variantId: string,
   ) => void;
 
   increaseQuantity: (
     productId: string,
-    variantId?: string
+    variantId: string,
   ) => void;
 
   decreaseQuantity: (
     productId: string,
-    variantId?: string
+    variantId: string,
   ) => void;
 
   updateQuantity: (
     productId: string,
     quantity: number,
-    variantId?: string
+    variantId: string,
   ) => void;
 
   clearCart: () => void;
 
-  // Coupon actions
   applyCoupon: (coupon: ICartCoupon) => void;
   removeCoupon: () => void;
 
-  // Cart getters
+  setSelectedFreebie: (product: IProduct | null) => void;
+
   getItem: (
     productId: string,
-    variantId?: string
+    variantId: string,
   ) => ICartItem | undefined;
 
   isInCart: (
     productId: string,
-    variantId?: string
+    variantId: string,
   ) => boolean;
 
   getQuantity: (
     productId: string,
-    variantId?: string
+    variantId: string,
   ) => number;
 
   getCartSummary: () => ICartSummary;
-
-  // Hydration
   setHydrated: (value: boolean) => void;
 }
 
-// ============================================
-// HELPERS
-// ============================================
+const FREE_SHIPPING_THRESHOLD = 1000;
+const FREEBIE_THRESHOLD = 2000;
+const SHIPPING_CHARGE = 30;
 
-// Unique cart item identification
 const isSameCartItem = (
   item: ICartItem,
   productId: string,
-  variantId?: string
-) => {
+  variantId: string,
+): boolean => {
   return (
     item.product.id === productId &&
-    (item.variant?.id ?? null) === (variantId ?? null)
+    item.variant.id === variantId
   );
 };
 
-// Get maximum available quantity
 const getMaxQuantity = (
   product: IProduct,
-  variant?: IProductVariant
+  variant: IProductVariant,
 ): number => {
-  if (!product.isActive || !product.inStock) {
+  if (!product.isActive || !variant.inStock) {
     return 0;
   }
 
-  if (variant) {
-    if (!variant.inStock) return 0;
-
-    if (variant.stockQuantity !== undefined) {
-      return Math.max(
-        0,
-        Math.floor(variant.stockQuantity)
-      );
-    }
+  if (variant.stockQuantity !== undefined) {
+    return Math.max(0, Math.floor(variant.stockQuantity));
   }
 
   return Number.MAX_SAFE_INTEGER;
 };
 
-// Get effective price
-const getItemPrice = (item: ICartItem): number => {
-  return item.variant?.price ?? item.product.price;
+const getItemOriginalPrice = (item: ICartItem): number => {
+  return item.variant.price;
 };
 
-// ============================================
-// CART SUMMARY
-// ============================================
+const getItemPrice = (item: ICartItem): number => {
+  return item.variant.priceAfterDiscount;
+};
 
 const calculateSummary = (
   items: ICartItem[],
-  coupon: ICartCoupon | null
+  coupon: ICartCoupon | null,
 ): ICartSummary => {
   const totalItems = items.reduce(
     (total, item) => total + item.quantity,
-    0
+    0,
+  );
+
+  const originalSubtotal = items.reduce(
+    (total, item) =>
+      total + getItemOriginalPrice(item) * item.quantity,
+    0,
   );
 
   const subtotal = items.reduce(
     (total, item) =>
       total + getItemPrice(item) * item.quantity,
-    0
+    0,
+  );
+
+  const productDiscount = Math.max(
+    0,
+    originalSubtotal - subtotal,
   );
 
   let discount = 0;
@@ -171,48 +164,71 @@ const calculateSummary = (
 
     discount = Math.min(
       subtotal,
-      Math.max(0, discount)
+      Math.max(0, discount),
     );
   }
 
-  // Connect these to backend pricing later
   const tax = 0;
-  const shipping = 0;
+
+  const shipping =
+    items.length === 0
+      ? 0
+      : subtotal > FREE_SHIPPING_THRESHOLD
+        ? 0
+        : SHIPPING_CHARGE;
 
   return {
     totalItems,
     uniqueItems: items.length,
+    originalSubtotal,
     subtotal,
+    productDiscount,
     discount,
     tax,
     shipping,
     total: Math.max(
       0,
-      subtotal - discount + tax + shipping
+      subtotal - discount + tax + shipping,
     ),
   };
 };
 
-// ============================================
-// CART STORE
-// ============================================
+const getValidSelectedFreebie = (
+  items: ICartItem[],
+  coupon: ICartCoupon | null,
+  selectedFreebie: IProduct | null,
+): IProduct | null => {
+  if (!selectedFreebie) return null;
+
+  const summary = calculateSummary(items, coupon);
+
+  if (summary.subtotal < FREEBIE_THRESHOLD) {
+    return null;
+  }
+
+  return selectedFreebie;
+};
 
 export const useCartStore = create<ICartStore>()(
   persist(
     (set, get) => ({
       items: [],
       coupon: null,
+      selectedFreebie: null,
       isHydrated: false,
 
-      // ========================================
-      // ADD TO CART
-      // ========================================
-
       addToCart: (product, variant, quantity = 1) => {
-        const maxQuantity = getMaxQuantity(
-          product,
-          variant
-        );
+        if (
+          !product.isActive ||
+          !variant.inStock ||
+          !product.variants.some(
+            (item) => item.id === variant.id,
+          )
+        ) {
+          return false;
+        }
+
+        const maxQuantity = getMaxQuantity(product, variant);
 
         if (maxQuantity <= 0) return false;
 
@@ -222,196 +238,180 @@ export const useCartStore = create<ICartStore>()(
 
         const requestedQuantity = Math.floor(quantity);
 
-        const existingItem = get().items.find((item) =>
-          isSameCartItem(
-            item,
-            product.id,
-            variant?.id
-          )
+        const state = get();
+
+        const existingItem = state.items.find((item) =>
+          isSameCartItem(item, product.id, variant.id),
         );
+
+        let updatedItems: ICartItem[];
 
         if (existingItem) {
           const newQuantity = Math.min(
             existingItem.quantity + requestedQuantity,
-            maxQuantity
+            maxQuantity,
           );
 
           if (newQuantity === existingItem.quantity) {
             return false;
           }
 
-          set((state) => ({
-            items: state.items.map((item) =>
-              isSameCartItem(
-                item,
-                product.id,
-                variant?.id
-              )
-                ? {
-                    ...item,
-                    product,
-                    variant: variant ?? null,
-                    quantity: newQuantity,
-                  }
-                : item
-            ),
-          }));
+          updatedItems = state.items.map((item) =>
+            isSameCartItem(item, product.id, variant.id)
+              ? {
+                  ...item,
+                  product,
+                  variant,
+                  quantity: newQuantity,
+                }
+              : item,
+          );
         } else {
-          set((state) => ({
-            items: [
-              ...state.items,
-              {
-                product,
-                variant: variant ?? null,
-                quantity: Math.min(
-                  requestedQuantity,
-                  maxQuantity
-                ),
-                addedAt: new Date().toISOString(),
-              },
-            ],
-          }));
+          updatedItems = [
+            ...state.items,
+            {
+              product,
+              variant,
+              quantity: Math.min(
+                requestedQuantity,
+                maxQuantity,
+              ),
+              addedAt: new Date().toISOString(),
+            },
+          ];
         }
+
+        set({
+          items: updatedItems,
+          selectedFreebie: getValidSelectedFreebie(
+            updatedItems,
+            state.coupon,
+            state.selectedFreebie,
+          ),
+        });
 
         return true;
       },
 
-      // ========================================
-      // REMOVE FROM CART
-      // ========================================
-
       removeFromCart: (productId, variantId) => {
-        set((state) => ({
-          items: state.items.filter(
+        set((state) => {
+          const updatedItems = state.items.filter(
             (item) =>
-              !isSameCartItem(
-                item,
-                productId,
-                variantId
-              )
-          ),
-        }));
+              !isSameCartItem(item, productId, variantId),
+          );
+
+          return {
+            items: updatedItems,
+            selectedFreebie: getValidSelectedFreebie(
+              updatedItems,
+              state.coupon,
+              state.selectedFreebie,
+            ),
+          };
+        });
       },
 
-      // ========================================
-      // INCREASE QUANTITY
-      // ========================================
-
       increaseQuantity: (productId, variantId) => {
-        set((state) => ({
-          items: state.items.map((item) => {
-            if (
-              !isSameCartItem(
-                item,
-                productId,
-                variantId
-              )
-            ) {
+        set((state) => {
+          const updatedItems = state.items.map((item) => {
+            if (!isSameCartItem(item, productId, variantId)) {
               return item;
             }
 
             const maxQuantity = getMaxQuantity(
               item.product,
-              item.variant ?? undefined
+              item.variant,
             );
 
             return {
               ...item,
               quantity: Math.min(
                 item.quantity + 1,
-                maxQuantity
+                maxQuantity,
               ),
             };
-          }),
-        }));
+          });
+
+          return {
+            items: updatedItems,
+            selectedFreebie: getValidSelectedFreebie(
+              updatedItems,
+              state.coupon,
+              state.selectedFreebie,
+            ),
+          };
+        });
       },
 
-      // ========================================
-      // DECREASE QUANTITY
-      // ========================================
-
       decreaseQuantity: (productId, variantId) => {
-        set((state) => ({
-          items: state.items
+        set((state) => {
+          const updatedItems = state.items
             .map((item) =>
-              isSameCartItem(
-                item,
-                productId,
-                variantId
-              )
+              isSameCartItem(item, productId, variantId)
                 ? {
                     ...item,
                     quantity: item.quantity - 1,
                   }
-                : item
+                : item,
             )
-            .filter((item) => item.quantity > 0),
-        }));
+            .filter((item) => item.quantity > 0);
+
+          return {
+            items: updatedItems,
+            selectedFreebie: getValidSelectedFreebie(
+              updatedItems,
+              state.coupon,
+              state.selectedFreebie,
+            ),
+          };
+        });
       },
 
-      // ========================================
-      // UPDATE QUANTITY
-      // ========================================
-
-      updateQuantity: (
-        productId,
-        quantity,
-        variantId
-      ) => {
+      updateQuantity: (productId, quantity, variantId) => {
         if (!Number.isFinite(quantity)) return;
 
         const safeQuantity = Math.floor(quantity);
 
         if (safeQuantity <= 0) {
-          get().removeFromCart(
-            productId,
-            variantId
-          );
+          get().removeFromCart(productId, variantId);
           return;
         }
 
-        set((state) => ({
-          items: state.items.map((item) => {
-            if (
-              !isSameCartItem(
-                item,
-                productId,
-                variantId
-              )
-            ) {
+        set((state) => {
+          const updatedItems = state.items.map((item) => {
+            if (!isSameCartItem(item, productId, variantId)) {
               return item;
             }
 
             const maxQuantity = getMaxQuantity(
               item.product,
-              item.variant ?? undefined
+              item.variant,
             );
 
             return {
               ...item,
-              quantity: Math.min(
-                safeQuantity,
-                maxQuantity
-              ),
+              quantity: Math.min(safeQuantity, maxQuantity),
             };
-          }),
-        }));
-      },
+          });
 
-      // ========================================
-      // CLEAR CART
-      // ========================================
+          return {
+            items: updatedItems,
+            selectedFreebie: getValidSelectedFreebie(
+              updatedItems,
+              state.coupon,
+              state.selectedFreebie,
+            ),
+          };
+        });
+      },
 
       clearCart: () => {
         set({
           items: [],
           coupon: null,
+          selectedFreebie: null,
         });
       },
-
-      // ========================================
-      // COUPON MANAGEMENT
-      // ========================================
 
       applyCoupon: (coupon) => {
         if (
@@ -429,65 +429,62 @@ export const useCartStore = create<ICartStore>()(
           return;
         }
 
-        set({ coupon });
+        set((state) => ({
+          coupon,
+          selectedFreebie: getValidSelectedFreebie(
+            state.items,
+            coupon,
+            state.selectedFreebie,
+          ),
+        }));
       },
 
       removeCoupon: () => {
         set({ coupon: null });
       },
 
-      // ========================================
-      // GET CART ITEM
-      // ========================================
+      setSelectedFreebie: (product) => {
+        if (!product) {
+          set({ selectedFreebie: null });
+          return;
+        }
+
+        const state = get();
+
+        const summary = calculateSummary(
+          state.items,
+          state.coupon,
+        );
+
+        if (
+          summary.subtotal < FREEBIE_THRESHOLD ||
+          !product.isFreebie ||
+          !product.isActive ||
+          !product.variants.some((variant) => variant.inStock)
+        ) {
+          return;
+        }
+
+        set({ selectedFreebie: product });
+      },
 
       getItem: (productId, variantId) =>
         get().items.find((item) =>
-          isSameCartItem(
-            item,
-            productId,
-            variantId
-          )
+          isSameCartItem(item, productId, variantId),
         ),
-
-      // ========================================
-      // CHECK PRODUCT IN CART
-      // ========================================
 
       isInCart: (productId, variantId) =>
         get().items.some((item) =>
-          isSameCartItem(
-            item,
-            productId,
-            variantId
-          )
+          isSameCartItem(item, productId, variantId),
         ),
-
-      // ========================================
-      // GET PRODUCT QUANTITY
-      // ========================================
 
       getQuantity: (productId, variantId) =>
         get().items.find((item) =>
-          isSameCartItem(
-            item,
-            productId,
-            variantId
-          )
+          isSameCartItem(item, productId, variantId),
         )?.quantity ?? 0,
 
-      // ========================================
-      // CART SUMMARY
-      // ========================================
-
       getCartSummary: () =>
-        calculateSummary(
-          get().items,
-          get().coupon
-        ),
-
-      // ========================================
-      // HYDRATION
-      // ========================================
+        calculateSummary(get().items, get().coupon),
 
       setHydrated: (value) => {
         set({ isHydrated: value });
@@ -502,11 +499,12 @@ export const useCartStore = create<ICartStore>()(
       partialize: (state) => ({
         items: state.items,
         coupon: state.coupon,
+        selectedFreebie: state.selectedFreebie,
       }),
 
       onRehydrateStorage: () => (state) => {
         state?.setHydrated(true);
       },
-    }
-  )
+    },
+  ),
 );

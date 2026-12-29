@@ -308,10 +308,10 @@ const details: Record<string, Extra> = {
 // ============================================
 
 export function getProductDetail(
-  slug: string
+  slug: string,
 ): IProductDetail | undefined {
   const product = products.find(
-    (item) => item.slug === slug && item.isActive
+    (item) => item.slug === slug && item.isActive,
   );
 
   if (!product) return undefined;
@@ -327,7 +327,7 @@ export function getProductDetail(
     // Use detail images or fall back to product image
     images: detail.images ?? [product.image],
 
-    // Variants come directly from productData
+    // Variants contain all size, pricing and stock information
     variants: product.variants,
 
     reviewSummary: `Based on ${product.reviewCount} reviews.`,
