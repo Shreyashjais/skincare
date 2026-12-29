@@ -35,7 +35,6 @@ const SAVED_ADDRESSES: IAddress[] = [
 export default function CheckoutPage() {
   const [selectedAddress, setSelectedAddress] = useState(SAVED_ADDRESSES[0].id);
   const [showAddressForm, setShowAddressForm] = useState(false);
-
   const items = useCartStore((state) => state.items);
   const isHydrated = useCartStore((state) => state.isHydrated);
   const selectedFreebie = useCartStore((state) => state.selectedFreebie);
@@ -122,8 +121,6 @@ export default function CheckoutPage() {
               </p>
             </div>
           </section>
-
-          {/* the whole column sticks, so the button is never covered */}
           <section className="lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto">
             <CheckoutSummary
               items={items}
