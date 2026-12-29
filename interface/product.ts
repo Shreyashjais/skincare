@@ -1,4 +1,8 @@
-export type ProductBadge = "BESTSELLER" | "NEW ARRIVAL" | "LIMITED EDITION";
+
+export type ProductBadge =
+  | "BESTSELLER"
+  | "NEW ARRIVAL"
+  | "LIMITED EDITION";
 
 export type ProductCategory =
   | "Serum"
@@ -7,7 +11,8 @@ export type ProductCategory =
   | "Sun Care"
   | "Toner"
   | "Eye Care"
-  | "Face Mask";
+  | "Face Mask"
+  | "Gift Set";
 
 export type SkinConcern =
   | "barrier-repair"
@@ -20,6 +25,16 @@ export type KeyIngredient =
   | "squalane"
   | "niacinamide"
   | "zinc";
+
+export interface IProductVariant {
+  id: string;
+  size: string;
+  label: string;
+  price: number;
+  originalPrice?: number;
+  inStock: boolean;
+  stockQuantity?: number;
+}
 
 export interface IProduct {
   id: string;
@@ -39,4 +54,5 @@ export interface IProduct {
   concerns: SkinConcern[];
   ingredients: KeyIngredient[];
   inStock: boolean;
+  variants: IProductVariant[];
 }

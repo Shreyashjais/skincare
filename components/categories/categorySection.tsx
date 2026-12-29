@@ -15,7 +15,6 @@ export default function CategorySections() {
 
   return (
     <>
-      {/* Shop by Category */}
       <section className="bg-surface px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
         <div className="mb-6">
           <SectionHeader
@@ -42,7 +41,7 @@ export default function CategorySections() {
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:gap-5">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:gap-5">
           {activeConcerns.map((concern) => (
             <ConcernCard
               key={concern.id}

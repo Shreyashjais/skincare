@@ -16,16 +16,11 @@ export default function NewArrivals() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
         {newArrivals.map((product) => (
-          <HorizontalProductCard
-            key={product.id}
-            slug={product.slug}
-            eyebrow={product.category}
-            name={product.name}
-            description={product.description}
-            price={product.price}
-            image={product.image}
-            imageAlt={product.name}
-          />
+         <HorizontalProductCard
+  key={product.id}
+  product={product}
+  eyebrow={product.category}
+/>
         ))}
       </div>
     </section>

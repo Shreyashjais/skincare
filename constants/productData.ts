@@ -1,5 +1,5 @@
-import { IProduct } from "@/interface/product";
 
+import { IProduct } from "@/interface/product";
 
 export const products: IProduct[] = [
   {
@@ -12,8 +12,7 @@ export const products: IProduct[] = [
     currency: "INR",
     rating: 4.9,
     reviewCount: 142,
-    description:
-      "Squalane & Peptide Complex for deep lipid recovery.",
+    description: "Squalane & Peptide Complex for deep lipid recovery.",
     image: "/assets/serum.jpg",
     badge: "BESTSELLER",
     isFeatured: true,
@@ -21,26 +20,59 @@ export const products: IProduct[] = [
     concerns: ["barrier-repair", "dryness"],
     ingredients: ["squalane"],
     inStock: true,
+    variants: [
+      {
+        id: "prod_001-30ml",
+        size: "30 ml",
+        label: "Standard",
+        price: 1499,
+        inStock: true,
+      },
+      {
+        id: "prod_001-50ml",
+        size: "50 ml",
+        label: "Atelier",
+        price: 2199,
+        inStock: true,
+      },
+    ],
   },
+
   {
     id: "prod_002",
     slug: "ceramide-moisture-cream",
     name: "Ceramide Moisture Cream",
     category: "Moisturizer",
-    size: "50 ml",
+    size: "50 g",
     price: 1399,
     currency: "INR",
     rating: 4.8,
     reviewCount: 98,
-    description:
-      "Velvety daily emulsion with oat lipid & 5 ceramides.",
+    description: "Velvety daily emulsion with oat lipid & 5 ceramides.",
     image: "/assets/cream.jpg",
     isFeatured: true,
     isActive: true,
     concerns: ["barrier-repair", "dryness"],
     ingredients: ["ceramides"],
     inStock: true,
+    variants: [
+      {
+        id: "prod_002-50g",
+        size: "50 g",
+        label: "Standard",
+        price: 1399,
+        inStock: true,
+      },
+      {
+        id: "prod_002-100g",
+        size: "100 g",
+        label: "Value Size",
+        price: 2199,
+        inStock: true,
+      },
+    ],
   },
+
   {
     id: "prod_003",
     slug: "soothing-gel-cleanser",
@@ -51,8 +83,7 @@ export const products: IProduct[] = [
     currency: "INR",
     rating: 4.9,
     reviewCount: 76,
-    description:
-      "pH-balanced amino wash that cleanses without stripping.",
+    description: "pH-balanced amino wash that cleanses without stripping.",
     image: "/assets/cleanser.jpg",
     badge: "NEW ARRIVAL",
     isFeatured: true,
@@ -60,7 +91,24 @@ export const products: IProduct[] = [
     concerns: ["redness"],
     ingredients: [],
     inStock: true,
+    variants: [
+      {
+        id: "prod_003-150ml",
+        size: "150 ml",
+        label: "Standard",
+        price: 899,
+        inStock: true,
+      },
+      {
+        id: "prod_003-300ml",
+        size: "300 ml",
+        label: "Value Size",
+        price: 1299,
+        inStock: true,
+      },
+    ],
   },
+
   {
     id: "prod_004",
     slug: "mineral-daily-spf-50",
@@ -71,15 +119,31 @@ export const products: IProduct[] = [
     currency: "INR",
     rating: 4.8,
     reviewCount: 114,
-    description:
-      "Sheer non-nano zinc protection with a satin finish.",
+    description: "Sheer non-nano zinc protection with a satin finish.",
     image: "/assets/spf.jpg",
     isFeatured: true,
     isActive: true,
     concerns: ["uv-protection"],
     ingredients: ["zinc"],
     inStock: true,
+    variants: [
+      {
+        id: "prod_004-50ml",
+        size: "50 ml",
+        label: "Standard",
+        price: 1099,
+        inStock: true,
+      },
+      {
+        id: "prod_004-100ml",
+        size: "100 ml",
+        label: "Value Size",
+        price: 1699,
+        inStock: true,
+      },
+    ],
   },
+
   {
     id: "prod_005",
     slug: "botanical-glow-toner",
@@ -90,8 +154,7 @@ export const products: IProduct[] = [
     currency: "INR",
     rating: 4.7,
     reviewCount: 64,
-    description:
-      "A refreshing botanical toner that helps replenish skin hydration.",
+    description: "A refreshing botanical toner that helps replenish skin hydration.",
     image: "/assets/glassBottle.jpg",
     badge: "NEW ARRIVAL",
     isFeatured: true,
@@ -99,7 +162,24 @@ export const products: IProduct[] = [
     concerns: ["dryness"],
     ingredients: ["niacinamide"],
     inStock: true,
+    variants: [
+      {
+        id: "prod_005-120ml",
+        size: "120 ml",
+        label: "Standard",
+        price: 849,
+        inStock: true,
+      },
+      {
+        id: "prod_005-200ml",
+        size: "200 ml",
+        label: "Value Size",
+        price: 1249,
+        inStock: true,
+      },
+    ],
   },
+
   {
     id: "prod_006",
     slug: "renewal-eye-cream",
@@ -110,15 +190,31 @@ export const products: IProduct[] = [
     currency: "INR",
     rating: 4.8,
     reviewCount: 87,
-    description:
-      "A lightweight nourishing eye cream for a smoother-looking eye area.",
+    description: "A lightweight nourishing eye cream for a smoother-looking eye area.",
     image: "/assets/pinkBottle.jpg",
     isFeatured: false,
     isActive: true,
     concerns: ["dryness"],
     ingredients: ["niacinamide"],
     inStock: false,
+    variants: [
+      {
+        id: "prod_006-15ml",
+        size: "15 ml",
+        label: "Standard",
+        price: 1199,
+        inStock: false,
+      },
+      {
+        id: "prod_006-30ml",
+        size: "30 ml",
+        label: "Value Size",
+        price: 1799,
+        inStock: false,
+      },
+    ],
   },
+
   {
     id: "prod_007",
     slug: "overnight-recovery-mask",
@@ -129,8 +225,7 @@ export const products: IProduct[] = [
     currency: "INR",
     rating: 4.9,
     reviewCount: 53,
-    description:
-      "A rich overnight treatment designed to leave skin feeling soft and replenished.",
+    description: "A rich overnight treatment designed to leave skin feeling soft and replenished.",
     image: "/assets/serumOil.jpg",
     badge: "LIMITED EDITION",
     isFeatured: true,
@@ -138,7 +233,24 @@ export const products: IProduct[] = [
     concerns: ["barrier-repair", "redness"],
     ingredients: ["ceramides", "squalane"],
     inStock: true,
+    variants: [
+      {
+        id: "prod_007-75ml",
+        size: "75 ml",
+        label: "Standard",
+        price: 1299,
+        inStock: true,
+      },
+      {
+        id: "prod_007-100ml",
+        size: "100 ml",
+        label: "Value Size",
+        price: 1699,
+        inStock: true,
+      },
+    ],
   },
+
   {
     id: "prod_008",
     slug: "daily-hydration-cleanser",
@@ -149,56 +261,36 @@ export const products: IProduct[] = [
     currency: "INR",
     rating: 4.7,
     reviewCount: 91,
-    description:
-      "A gentle daily cleansing formula that leaves skin feeling comfortable and refreshed.",
+    description: "A gentle daily cleansing formula that leaves skin feeling comfortable and refreshed.",
     image: "/assets/bottle.jpg",
     isFeatured: false,
     isActive: true,
     concerns: ["dryness"],
     ingredients: [],
     inStock: true,
+    variants: [
+      {
+        id: "prod_008-100ml",
+        size: "100 ml",
+        label: "Standard",
+        price: 749,
+        inStock: true,
+      },
+      {
+        id: "prod_008-200ml",
+        size: "200 ml",
+        label: "Value Size",
+        price: 1099,
+        inStock: true,
+      },
+    ],
   },
-   {
+
+  {
     id: "prod_009",
-    slug: "botanical-barrier-serum",
-    name: "Botanical Barrier Serum",
-    category: "Serum",
-    size: "30 ml",
-    price: 1499,
-    currency: "INR",
-    rating: 4.9,
-    reviewCount: 142,
-    description: "Squalane & Peptide Complex for deep lipid recovery.",
-    image: "/assets/ritual-set.jpg",
-    badge: "BESTSELLER",
-    isFeatured: true,
-    isActive: true,
-    concerns: ["barrier-repair", "dryness"],
-    ingredients: ["squalane"],
-    inStock: true,
-  },
-  {
-    id: "prod_010",
-    slug: "ceramide-moisture-cream",
-    name: "Ceramide Moisture Cream",
-    category: "Moisturizer",
-    size: "50 g",
-    price: 1299,
-    currency: "INR",
-    rating: 4.8,
-    reviewCount: 98,
-    description: "A nourishing ceramide-rich moisturizer for lasting hydration.",
-    image: "/assets/beautySet.jpg",
-    isFeatured: true,
-    isActive: true,
-    concerns: ["barrier-repair", "dryness"],
-    ingredients: ["ceramides", "squalane"],
-    inStock: true,
-  },
-  {
-    id: "prod_011",
     slug: "essential-travel-skincare-kit",
     name: "Essential Travel Skincare Kit",
+    category: "Gift Set",
     size: "3-piece set",
     price: 2499,
     currency: "INR",
@@ -210,7 +302,15 @@ export const products: IProduct[] = [
     isActive: true,
     concerns: ["barrier-repair", "dryness"],
     ingredients: ["squalane", "ceramides"],
-    category: "Moisturizer",
     inStock: true,
+    variants: [
+      {
+        id: "prod_009-3pieceset",
+        size: "3-piece set",
+        label: "Travel Kit",
+        price: 2499,
+        inStock: true,
+      },
+    ],
   },
 ];

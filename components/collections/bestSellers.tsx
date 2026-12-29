@@ -17,15 +17,10 @@ export default function BestSellers() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
         {bestSellers.map((product) => (
           <HorizontalProductCard
-            key={product.id}
-            slug={product.slug}
-            eyebrow={product.category}
-            name={product.name}
-            description={product.description}
-            price={product.price}
-            image={product.image}
-            imageAlt={product.name}
-          />
+  key={product.id}
+  product={product}
+  eyebrow={product.category}
+/>
         ))}
       </div>
     </section>
