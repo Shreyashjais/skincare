@@ -6,6 +6,7 @@ import Navbar from "@/components/general/navbar";
 import Footer from "@/components/general/footer";
 import TopLoader from "@/components/general/nextTopLoader";
 import ScrollToTop from "@/components/general/scrollToTop";
+import ShippingProgress from "@/components/general/shippingProgress";
 
 const gelasio = Gelasio({
   subsets: ["latin"],
@@ -53,6 +54,7 @@ export default function RootLayout({
         </Suspense>
         <main className="flex-1">{children}</main>
         <Footer />
+        <ShippingProgress />
       </body>
     </html>
   );

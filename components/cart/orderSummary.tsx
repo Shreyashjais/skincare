@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Tag } from "lucide-react";
-
 import { useCartStore, type ICartSummary } from "@/store/useCartStore";
 import type { IProduct } from "@/interface/product";
 
@@ -50,11 +49,9 @@ export default function OrderSummary({
 }: OrderSummaryProps) {
   const [couponCode, setCouponCode] = useState("");
   const [couponError, setCouponError] = useState("");
-
   const coupon = useCartStore((state) => state.coupon);
   const applyCoupon = useCartStore((state) => state.applyCoupon);
   const removeCoupon = useCartStore((state) => state.removeCoupon);
-
   const applyCode = (code: string) => {
     const value = code.trim().toUpperCase();
 
