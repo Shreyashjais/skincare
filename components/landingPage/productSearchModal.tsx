@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
 import { products } from "@/constants/productData";
+import CustomDropdown from "../general/customDropdown";
 
 interface ProductSearchModalProps {
   open: boolean;
@@ -26,6 +27,9 @@ export default function ProductSearchModal({
   onClose,
 }: ProductSearchModalProps) {
   const [query, setQuery] = useState("");
+  const [selectedVariantIds, setSelectedVariantIds] = useState<
+    Record<string, string>
+  >({});
 
   const filteredProducts = useMemo(() => {
     const searchTerm = query.trim().toLowerCase();
@@ -41,6 +45,9 @@ export default function ProductSearchModal({
           product.description,
           ...product.concerns,
           ...product.ingredients,
+          ...product.variants.map(
+            (variant) => `${variant.size} ${variant.label}`,
+          ),
         ]
           .join(" ")
           .toLowerCase()
@@ -51,6 +58,7 @@ export default function ProductSearchModal({
 
   const handleClose = () => {
     setQuery("");
+    setSelectedVariantIds({});
     onClose();
   };
 
@@ -100,7 +108,6 @@ export default function ProductSearchModal({
           </button>
         )}
       </div>
-
       <div className="min-h-0 flex-1 overflow-y-auto">
         {!query.trim() ? (
           <div className="flex h-full flex-col items-center justify-center text-center">
@@ -111,39 +118,105 @@ export default function ProductSearchModal({
           </div>
         ) : filteredProducts.length > 0 ? (
           <div className="flex flex-col divide-y divide-outline-variant/60">
-            {filteredProducts.map((product) => (
-              <Link
-                key={product.id}
-                href={`/shop/${product.slug}`}
-                onClick={handleClose}
-                className="group flex gap-4 py-3 transition-colors hover:bg-surface-container/50"
-              >
-                <div className="relative size-20 shrink-0 overflow-hidden bg-surface-container sm:size-24">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    sizes="96px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
+            {filteredProducts.map((product) => {
+              const availableVariants = product.variants.filter(
+                (variant) => variant.inStock,
+              );
 
-                <div className="flex min-w-0 flex-1 flex-col justify-center">
-                  <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-secondary">
-                    {product.category}
-                  </span>
-                  <h3 className="mt-1 font-display text-base text-text transition-colors  sm:text-lg">
-                    {product.name}
-                  </h3>
-                  <p className="mt-1 line-clamp-2 text-[11px] leading-5 text-secondary sm:text-xs">
-                    {product.description}
-                  </p>
-                  <span className="mt-2 text-xs font-bold text-text">
-                    {formatPrice.format(product.price)}
-                  </span>
+              const selectedVariant =
+                product.variants.find(
+                  (variant) => variant.id === selectedVariantIds[product.id],
+                ) ??
+                availableVariants[0] ??
+                product.variants[0];
+
+              const sellingPrice =
+                selectedVariant.priceAfterDiscount ?? selectedVariant.price;
+
+              const hasDiscount = sellingPrice < selectedVariant.price;
+
+              return (
+                <div
+                  key={product.id}
+                  className="group flex gap-4 py-3 transition-colors hover:bg-surface-container/50"
+                >
+                  <Link
+                    href={`/shop/${product.slug}`}
+                    onClick={handleClose}
+                    className="relative size-20 shrink-0 overflow-hidden bg-surface-container sm:size-24"
+                  >
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      sizes="96px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </Link>
+                  <div className="flex min-w-0 flex-1 flex-col justify-center">
+                    <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-secondary">
+                      {product.category}
+                    </span>
+
+                    <Link href={`/shop/${product.slug}`} onClick={handleClose}>
+                      <h3 className="mt-1 font-display text-base text-text transition-colors group-hover:text-primary sm:text-lg">
+                        {product.name}
+                      </h3>
+                    </Link>
+
+                    <p className="mt-1 line-clamp-1 text-[11px] text-secondary">
+                      {product.description}
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-3">
+                      <div className="w-32">
+                        <CustomDropdown
+                          label="Select size"
+                          selectedKey={selectedVariant.id}
+                          items={product.variants.map((variant) => ({
+                            key: variant.id,
+                            label: `${variant.label || variant.size}${
+                              !variant.inStock ? " (Out of stock)" : ""
+                            }`,
+                          }))}
+                          onSelect={(key) =>
+                            setSelectedVariantIds((prev) => ({
+                              ...prev,
+                              [product.id]: key,
+                            }))
+                          }
+                        />
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-bold text-text">
+                          {formatPrice.format(sellingPrice)}
+                        </span>
+
+                        {hasDiscount && (
+                          <>
+                            <span className="text-[10px] text-secondary line-through">
+                              {formatPrice.format(selectedVariant.price)}
+                            </span>
+
+                            {selectedVariant.percentOff > 0 && (
+                              <span className="text-[10px] font-semibold text-success">
+                                {selectedVariant.percentOff}% OFF
+                              </span>
+                            )}
+                          </>
+                        )}
+                      </div>
+                    </div>
+
+                    {!selectedVariant.inStock && (
+                      <span className="mt-1 text-[10px] text-error">
+                        Currently unavailable
+                      </span>
+                    )}
+                  </div>
                 </div>
-              </Link>
-            ))}
+              );
+            })}
           </div>
         ) : (
           <div className="flex h-full flex-col items-center justify-center text-center">

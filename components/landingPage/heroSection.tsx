@@ -1,13 +1,18 @@
-import Image from "next/image";
-import Link from "next/link";
 
-const price = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  maximumFractionDigits: 0,
-}).format(1499);
+import { products } from "@/constants/productData";
+import Link from "next/link";
+import FeaturedHeroProduct from "./featuredHeroProduct";
+
 
 export default function Hero() {
+  const featuredProduct = products.find(
+    (product) => product.id === "prod_001" && product.isActive
+  );
+
+  const featuredVariant = featuredProduct?.variants.find(
+    (variant) => variant.inStock
+  );
+
   return (
     <section className="relative flex min-h-[calc(100svh-8rem)] flex-col justify-end overflow-hidden bg-primary text-white lg:min-h-[calc(100svh-7.0625rem)]">
       <video
@@ -21,8 +26,10 @@ export default function Hero() {
         aria-hidden="true"
         className="absolute inset-0 size-full object-cover object-[65%_center] lg:object-center"
       />
+
       <div className="absolute inset-0 bg-text/40" />
       <div className="absolute inset-0 bg-linear-to-t from-text/65 via-text/20 to-transparent lg:bg-linear-to-r lg:from-text/55 lg:via-text/15 lg:to-transparent" />
+
       <div className="relative flex flex-1 flex-col justify-end gap-6 px-5 pb-6 pt-16 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:py-12">
         <div className="max-w-4xl [text-shadow:0_2px_12px_rgb(36_30_24/0.5)] lg:self-center">
           <p className="text-sm font-bold uppercase lg:text-base">
@@ -55,46 +62,13 @@ export default function Hero() {
             </Link>
           </div>
         </div>
-        <div className="flex w-full gap-4 rounded-sm bg-white p-3 text-text sm:max-w-md lg:w-100 lg:shrink-0 lg:p-4">
-          <Image
-            src="/assets/serum.jpg"
-            alt="Botanical Barrier Serum bottle"
-            width={84}
-            height={100}
-            className="h-20 w-16 shrink-0 rounded-sm object-cover lg:h-25 lg:w-21"
+
+        {featuredProduct && featuredVariant && (
+          <FeaturedHeroProduct
+            product={featuredProduct}
+            variant={featuredVariant}
           />
-
-          <div className="min-w-0 flex-1">
-            <div className="flex justify-between gap-2">
-              <span className="text-xs font-bold uppercase text-secondary max-sm:hidden">
-                Featured Product
-              </span>
-              <span className="ml-auto text-sm font-bold">{price}</span>
-            </div>
-
-            <h2 className="font-display text-base lg:text-xl">
-              Botanical Barrier Serum
-            </h2>
-
-            <ul className="mt-1 hidden gap-2 font-mono text-xs sm:flex">
-              {["2% Ceramides", "10% Squalane"].map((item) => (
-                <li
-                  key={item}
-                  className="rounded-sm border border-outline-variant bg-surface-container px-2 py-0.5"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            <button
-              type="button"
-              className="mt-2 w-full rounded-sm bg-primary py-2 text-xs font-bold text-white hover:bg-primary-container"
-            >
-              Add to Bag
-            </button>
-          </div>
-        </div>
+        )}
       </div>
     </section>
   );

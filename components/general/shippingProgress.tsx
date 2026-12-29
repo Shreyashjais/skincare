@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Truck} from "lucide-react";
+import { Check, Truck, X } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
 
 const FREE_SHIPPING_THRESHOLD = 1001;
@@ -78,7 +78,14 @@ export default function ShippingProgress() {
             </Link>
           )}
 
-        
+          <button
+            type="button"
+            onClick={() => setDismissed(true)}
+            aria-label="Dismiss"
+            className="grid size-7 shrink-0 cursor-pointer place-items-center text-secondary hover:text-primary"
+          >
+            <X size={14} />
+          </button>
         </div>
       </div>
 
