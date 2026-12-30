@@ -23,7 +23,7 @@ const iconButton =
 const loginButton =
   "flex h-8 items-center justify-center border border-outline-variant px-3 text-xs font-semibold text-text transition-colors hover:border-primary hover:bg-surface-container hover:text-primary sm:ml-2";
 
-  export default function Navbar() {
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
@@ -138,14 +138,11 @@ const loginButton =
               )}
             </Link>
 
-           {!isLoggedIn && (
-  <Link
-    href="/login"
-    className={`${loginButton} hidden sm:flex`}
-  >
-    Login
-  </Link>
-)}
+            {!isLoggedIn && (
+              <Link href="/login" className={`${loginButton} hidden sm:flex`}>
+                Login
+              </Link>
+            )}
           </div>
         </div>
       </header>

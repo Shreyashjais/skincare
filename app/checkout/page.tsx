@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Plus } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 import { useCartStore } from "@/store/useCartStore";
 import AddressCard, { type IAddress } from "@/components/checkout/addressCard";
@@ -39,6 +40,7 @@ export default function CheckoutPage() {
   const isHydrated = useCartStore((state) => state.isHydrated);
   const selectedFreebie = useCartStore((state) => state.selectedFreebie);
   const summary = useCartStore(useShallow((state) => state.getCartSummary()));
+  const router = useRouter();
 
   if (!isHydrated) {
     return (
@@ -72,7 +74,9 @@ export default function CheckoutPage() {
     <div className="min-h-screen bg-surface px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
       <div className="mx-auto max-w-7xl">
         <div className="mb-4 pb-6">
-          <h1 className="mt-7 font-display text-3xl text-text sm:text-4xl">Checkout</h1>
+          <h1 className="mt-7 font-display text-3xl text-text sm:text-4xl">
+            Checkout
+          </h1>
           <p className="mt-2 text-sm text-secondary">
             Complete your details for a seamless delivery.
           </p>
@@ -80,7 +84,9 @@ export default function CheckoutPage() {
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_380px] xl:gap-12">
           <section>
-            <h2 className="mb-5 font-display text-xl text-text">Delivery Address</h2>
+            <h2 className="mb-5 font-display text-xl text-text">
+              Delivery Address
+            </h2>
 
             <div className="space-y-3">
               {SAVED_ADDRESSES.map((address) => (
@@ -116,8 +122,8 @@ export default function CheckoutPage() {
                 A Little Note
               </p>
               <p className="mt-2 text-xs leading-relaxed text-secondary">
-                Your skincare ritual deserves special care. Every order is thoughtfully
-                prepared and packed to reach you safely.
+                Your skincare ritual deserves special care. Every order is
+                thoughtfully prepared and packed to reach you safely.
               </p>
             </div>
           </section>
@@ -125,11 +131,14 @@ export default function CheckoutPage() {
             <CheckoutSummary
               items={items}
               summary={summary}
-              selectedFreebie={summary.subtotal >= 2000 ? selectedFreebie : null}
+              selectedFreebie={
+                summary.subtotal >= 2000 ? selectedFreebie : null
+              }
             />
 
             <button
               type="button"
+              onClick={() => router.push("/thank-you")}
               className="mt-5 w-full bg-primary px-5 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-opacity hover:opacity-90"
             >
               Place Order
@@ -137,8 +146,14 @@ export default function CheckoutPage() {
 
             <p className="mt-3 text-center text-[10px] leading-relaxed text-secondary">
               By placing your order, you agree to our{" "}
-              <Link href="/terms" className="underline">Terms & Conditions</Link> and{" "}
-              <Link href="/privacy" className="underline">Privacy Policy</Link>.
+              <Link href="/terms" className="underline">
+                Terms & Conditions
+              </Link>{" "}
+              and{" "}
+              <Link href="/privacy" className="underline">
+                Privacy Policy
+              </Link>
+              .
             </p>
           </section>
         </div>
