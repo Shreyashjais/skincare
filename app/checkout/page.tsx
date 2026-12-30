@@ -121,7 +121,7 @@ export default function CheckoutPage() {
               </p>
             </div>
           </section>
-          <section className="lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto">
+          <section className="lg:sticky lg:top-28">
             <CheckoutSummary
               items={items}
               summary={summary}

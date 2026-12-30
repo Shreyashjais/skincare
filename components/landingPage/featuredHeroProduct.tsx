@@ -51,7 +51,6 @@ export default function FeaturedHeroProduct({
   return (
     <>
       {contextHolder}
-
       <div className="flex w-full gap-4 rounded-sm bg-white p-3 text-text sm:max-w-md lg:w-100 lg:shrink-0 lg:p-4">
         <Image
           src={product.image}
