@@ -1,16 +1,9 @@
-
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Heart,
-  Menu,
-  Search,
-  ShoppingBag,
-  User,
-} from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
 
 import MobileSidebar from "./mobileSidebar";
 import ProductSearchModal from "../landingPage/productSearchModal";
@@ -27,13 +20,19 @@ const NAV_LINKS = [
 const iconButton =
   "relative grid size-10 place-items-center rounded-full text-text transition-colors hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-accent";
 
-export default function Navbar() {
+const loginButton =
+  "flex h-8 items-center justify-center border border-outline-variant px-3 text-xs font-semibold text-text transition-colors hover:border-primary hover:bg-surface-container hover:text-primary sm:ml-2";
+
+  export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
+  // TODO: replace with your real auth state
+  const isLoggedIn = false;
+
   const pathname = usePathname();
   const cartCount = useCartStore((state) =>
-    state.items.reduce((total, item) => total + item.quantity, 0)
+    state.items.reduce((total, item) => total + item.quantity, 0),
   );
 
   const isActive = (href: string) =>
@@ -42,8 +41,8 @@ export default function Navbar() {
   return (
     <>
       <p className="bg-primary px-4 py-2 text-center text-[11px] font-bold uppercase leading-4 text-surface sm:text-xs">
-        Free shipping on orders above ₹1,000 · Complimentary freebies on
-        orders above ₹2,000
+        Free shipping on orders above ₹1,000 · Complimentary freebies on orders
+        above ₹2,000
       </p>
 
       <header className="sticky top-0 z-40 border-b border-outline-variant bg-surface">
@@ -80,7 +79,7 @@ export default function Navbar() {
 
           <Link
             href="/"
-            className="font-display text-text text-xl uppercase tracking-[0.12em] lg:text-2xl"
+            className="font-display text-xl uppercase tracking-[0.12em] text-text lg:text-2xl"
           >
             Rhode
           </Link>
@@ -96,27 +95,27 @@ export default function Navbar() {
               <Search className="size-5" />
             </button>
 
-            <Link
-              href="/account"
-              aria-label="Account"
-              aria-current={isActive("/account") ? "page" : undefined}
-              className={`${iconButton} max-lg:hidden ${
-                isActive("/account")
-                  ? "bg-surface-container text-primary"
-                  : ""
-              }`}
-            >
-              <User className="size-5" />
-            </Link>
+            {isLoggedIn && (
+              <Link
+                href="/account"
+                aria-label="Account"
+                aria-current={isActive("/account") ? "page" : undefined}
+                className={`${iconButton} max-lg:hidden ${
+                  isActive("/account")
+                    ? "bg-surface-container text-primary"
+                    : ""
+                }`}
+              >
+                <User className="size-5" />
+              </Link>
+            )}
 
             <Link
               href="/wishlist"
               aria-label="Wishlist"
               aria-current={isActive("/wishlist") ? "page" : undefined}
               className={`${iconButton} max-lg:hidden ${
-                isActive("/wishlist")
-                  ? "bg-surface-container text-primary"
-                  : ""
+                isActive("/wishlist") ? "bg-surface-container text-primary" : ""
               }`}
             >
               <Heart className="size-5" />
@@ -127,9 +126,7 @@ export default function Navbar() {
               aria-label={`Bag, ${cartCount} items`}
               aria-current={isActive("/cart") ? "page" : undefined}
               className={`${iconButton} ${
-                isActive("/cart")
-                  ? "bg-surface-container text-primary"
-                  : ""
+                isActive("/cart") ? "bg-surface-container text-primary" : ""
               }`}
             >
               <ShoppingBag className="size-5" />
@@ -140,6 +137,13 @@ export default function Navbar() {
                 </span>
               )}
             </Link>
+
+            {!isLoggedIn && (
+              <Link href="/login" aria-label="Sign in" className={loginButton}>
+                <User className="size-5 sm:hidden" />
+                <span className="hidden sm:inline">Login</span>
+              </Link>
+            )}
           </div>
         </div>
       </header>

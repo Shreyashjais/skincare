@@ -16,7 +16,15 @@ const formatPrice = (price: number) =>
 
 function Scooter() {
   return (
-    <svg viewBox="0 0 48 32" className="h-6 w-9" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      viewBox="0 0 48 32"
+      className="h-6 w-9"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <circle cx="10" cy="25" r="5" />
       <circle cx="38" cy="25" r="5" />
       <path d="M4 8h12v10H4zM4 19h16l4 6h9M38 25 32 6h-6" />
@@ -25,7 +33,6 @@ function Scooter() {
 }
 
 export default function ShippingProgress() {
-  const [dismissed, setDismissed] = useState(false);
   const subtotal = useCartStore((state) => state.getCartSummary().subtotal);
   const totalItems = useCartStore((state) => state.getCartSummary().totalItems);
   const isHydrated = useCartStore((state) => state.isHydrated);
@@ -35,11 +42,23 @@ export default function ShippingProgress() {
   const Icon = unlocked ? Check : Truck;
   const [wasUnlocked, setWasUnlocked] = useState<boolean | null>(null);
   const [isRiding, setIsRiding] = useState(false);
+  const [dismissed, setDismissedState] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      sessionStorage.getItem("shippingBarDismissed") === "true",
+  );
 
+  const setDismissed = (value: boolean) => {
+    sessionStorage.setItem("shippingBarDismissed", String(value));
+    setDismissedState(value);
+  };
   if (isHydrated && wasUnlocked !== unlocked) {
     setWasUnlocked(unlocked);
     const justUnlocked = wasUnlocked === false && unlocked;
-    setIsRiding(justUnlocked && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setIsRiding(
+      justUnlocked &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    );
     if (justUnlocked) setDismissed(false);
   }
 
@@ -59,7 +78,9 @@ export default function ShippingProgress() {
             </div>
           </div>
         )}
-        <div className={`flex items-center gap-3 py-3 pl-4 pr-2 ${isRiding ? "invisible" : ""}`}>
+        <div
+          className={`flex items-center gap-3 py-3 pl-4 pr-2 ${isRiding ? "invisible" : ""}`}
+        >
           <Icon size={16} className="shrink-0 text-primary" />
 
           <p role="status" className="min-w-0 flex-1 text-xs text-text">
@@ -67,13 +88,19 @@ export default function ShippingProgress() {
               "You’ve unlocked free shipping."
             ) : (
               <>
-                <strong className="text-primary">{formatPrice(remaining)}</strong> away from free shipping
+                <strong className="text-primary">
+                  {formatPrice(remaining)}
+                </strong>{" "}
+                away from free shipping
               </>
             )}
           </p>
 
           {!unlocked && (
-            <Link href="/shop" className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-primary underline underline-offset-4">
+            <Link
+              href="/shop"
+              className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-primary underline underline-offset-4"
+            >
               Shop
             </Link>
           )}
@@ -90,7 +117,10 @@ export default function ShippingProgress() {
       </div>
 
       <div className="h-0.5 bg-surface-container">
-        <div className="h-full bg-primary transition-[width] duration-700 ease-out" style={{ width: `${progress}%` }} />
+        <div
+          className="h-full bg-primary transition-[width] duration-700 ease-out"
+          style={{ width: `${progress}%` }}
+        />
       </div>
     </div>
   );
