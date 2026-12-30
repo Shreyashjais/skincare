@@ -1,28 +1,20 @@
 
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Heart, ShoppingBag } from "lucide-react";
 
 import { useJsEnabled } from "@/hooks/useJsenabled";
 import { useWishlistStore } from "@/store/useWishlistStore";
 import { useCartStore } from "@/store/useCartStore";
-
 import Breadcrumbs from "../general/breadCrumb";
+import ProductCard from "../products/productCard";
 
 export default function WishlistView() {
   const isClient = useJsEnabled();
 
   const items = useWishlistStore((state) => state.items);
-  const toggleItem = useWishlistStore((state) => state.toggleItem);
-
   const addToCart = useCartStore((state) => state.addToCart);
-
-  const [selectedVariants, setSelectedVariants] = useState<
-    Record<string, string>
-  >({});
 
   const available = items.filter(
     (product) =>
@@ -30,37 +22,15 @@ export default function WishlistView() {
       product.variants?.some((variant) => variant.inStock)
   );
 
-  const getSelectedVariant = (product: (typeof items)[number]) => {
-    const variants = product.variants ?? [];
-
-    return (
-      variants.find(
-        (variant) =>
-          variant.id === selectedVariants[product.id] &&
-          variant.inStock
-      ) ?? variants.find((variant) => variant.inStock)
-    );
-  };
-
-  const moveToBag = (product: (typeof items)[number]) => {
-    const variant = getSelectedVariant(product);
-
-    if (!product.isActive || !variant?.inStock) return;
-
-    addToCart(product, variant, 1);
-
-    // Remove from wishlist after adding to cart
-    toggleItem(product);
-  };
-
   const addAllToBag = () => {
     available.forEach((product) => {
-      const variant = getSelectedVariant(product);
+      const variant = product.variants?.find(
+        (item) => item.inStock
+      );
 
       if (!variant) return;
 
       addToCart(product, variant, 1);
-      toggleItem(product);
     });
   };
 
@@ -135,112 +105,15 @@ export default function WishlistView() {
             </Link>
           </div>
         ) : (
-          <>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
-              {items.map((product) => {
-                const variant = getSelectedVariant(product);
-                const isAvailable =
-                  product.isActive && !!variant?.inStock;
-
-                return (
-                  <article
-                    key={product.id}
-                    className="group min-w-0"
-                  >
-                    {/* Image */}
-                    <div className="relative aspect-4/5 overflow-hidden bg-surface-container">
-                      <Link href={`/shop/${product.slug}`}>
-                        <Image
-                          src={product.image}
-                          alt={product.name}
-                          fill
-                          sizes="(max-width: 768px) 50vw, 25vw"
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                      </Link>
-
-                      <button
-                        type="button"
-                        onClick={() => toggleItem(product)}
-                        aria-label={`Remove ${product.name} from wishlist`}
-                        className="absolute right-2 top-2 grid size-8 place-items-center bg-white/90 text-primary transition-colors hover:bg-white"
-                      >
-                        <Heart size={16} fill="currentColor" />
-                      </button>
-
-                      {!isAvailable && (
-                        <div className="absolute inset-x-0 bottom-0 bg-black/60 py-2 text-center text-[10px] font-semibold uppercase tracking-wider text-white">
-                          {product.isActive
-                            ? "Out of Stock"
-                            : "Unavailable"}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Details */}
-                    <div className="pt-3">
-                      <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-secondary">
-                        {product.category}
-                      </p>
-
-                      <Link href={`/shop/${product.slug}`}>
-                        <h3 className="mt-1 font-display text-base text-text transition-colors hover:text-primary sm:text-lg">
-                          {product.name}
-                        </h3>
-                      </Link>
-
-                      {/* Variant selector */}
-                      <div className="mt-3">
-                        <select
-                          value={variant?.id ?? ""}
-                          disabled={!product.isActive}
-                          onChange={(event) =>
-                            setSelectedVariants((prev) => ({
-                              ...prev,
-                              [product.id]: event.target.value,
-                            }))
-                          }
-                          aria-label={`Select ${product.name} variant`}
-                          className="w-full cursor-pointer border border-outline-variant bg-transparent px-2 py-2 text-[11px] text-text outline-none focus:border-primary disabled:opacity-50"
-                        >
-                          {(product.variants ?? []).map((item) => (
-                            <option
-                              key={item.id}
-                              value={item.id}
-                              disabled={!item.inStock}
-                            >
-                              {item.label || item.size}
-                              {!item.inStock ? " (Out of stock)" : ""}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      {/* Price */}
-                      {variant && (
-                        <div className="mt-2 flex items-center gap-2">
-                          <span className="text-sm font-bold text-text">
-                            ₹{variant.price.toLocaleString("en-IN")}
-                          </span>
-                        </div>
-                      )}
-
-                      {/* Move to Bag */}
-                      <button
-                        type="button"
-                        disabled={!isAvailable}
-                        onClick={() => moveToBag(product)}
-                        className="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 bg-primary px-3 py-3 text-[10px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        <ShoppingBag size={13} />
-                        {isAvailable ? "Move to Bag" : "Unavailable"}
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
+            {items.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                actionLabel="Move to Bag"
+              />
+            ))}
+          </div>
         )}
       </section>
     </>
