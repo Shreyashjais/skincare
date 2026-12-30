@@ -104,34 +104,34 @@ export default function MobileSidebar({ isOpen, onClose, links }: Props) {
         </nav>
 
         <div className="shrink-0 border-t border-outline-variant/60 bg-surface-container/60 px-6 py-6">
-          <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.16em] text-outline">
-            Your Account
-          </p>
+  <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.16em] text-outline">
+    Your Account
+  </p>
 
-          <div className="grid grid-cols-2 gap-3">
-            <Link
-              href="/account"
-              onClick={onClose}
-              className="flex items-center justify-center gap-2 border border-primary bg-primary px-3 py-3 text-xs font-semibold text-surface transition-colors hover:bg-primary-container"
-            >
-              <User className="size-3.5" strokeWidth={1.7} />
-              Account
-            </Link>
+  <div className="grid grid-cols-2 gap-3">
+    <Link
+      href="/login"
+      onClick={onClose}
+      className="flex items-center justify-center gap-2 border border-primary bg-primary px-3 py-3 text-xs font-semibold text-surface transition-colors hover:bg-primary-container"
+    >
+      <User className="size-3.5" strokeWidth={1.7} />
+      Login
+    </Link>
 
-            <Link
-              href="/wishlist"
-              onClick={onClose}
-              className="flex items-center justify-center gap-2 border border-outline-variant bg-surface px-3 py-3 text-xs font-semibold transition-colors hover:border-primary"
-            >
-              <Heart className="size-3.5" strokeWidth={1.7} />
-              Wishlist
-            </Link>
-          </div>
+    <Link
+      href="/wishlist"
+      onClick={onClose}
+      className="flex items-center justify-center gap-2 border border-outline-variant bg-surface px-3 py-3 text-xs font-semibold text-text transition-colors hover:border-primary"
+    >
+      <Heart className="size-3.5" strokeWidth={1.7} />
+      Wishlist
+    </Link>
+  </div>
 
-          <p className="mt-6 text-center font-mono text-[9px] tracking-[0.12em] text-outline">
-            A MORE CONSIDERED SKINCARE RITUAL
-          </p>
-        </div>
+  <p className="mt-6 text-center font-mono text-[9px] tracking-[0.12em] text-outline">
+    A MORE CONSIDERED SKINCARE RITUAL
+  </p>
+</div>
       </div>
     </dialog>
   );

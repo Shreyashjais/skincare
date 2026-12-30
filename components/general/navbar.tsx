@@ -95,7 +95,7 @@ const loginButton =
               <Search className="size-5" />
             </button>
 
-            {isLoggedIn && (
+            {/* {isLoggedIn && (
               <Link
                 href="/account"
                 aria-label="Account"
@@ -108,7 +108,7 @@ const loginButton =
               >
                 <User className="size-5" />
               </Link>
-            )}
+            )} */}
 
             <Link
               href="/wishlist"
@@ -138,12 +138,14 @@ const loginButton =
               )}
             </Link>
 
-            {!isLoggedIn && (
-              <Link href="/login" aria-label="Sign in" className={loginButton}>
-                <User className="size-5 sm:hidden" />
-                <span className="hidden sm:inline">Login</span>
-              </Link>
-            )}
+           {!isLoggedIn && (
+  <Link
+    href="/login"
+    className={`${loginButton} hidden sm:flex`}
+  >
+    Login
+  </Link>
+)}
           </div>
         </div>
       </header>
