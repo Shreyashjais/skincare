@@ -1,9 +1,16 @@
+
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
+import {
+  Heart,
+  Menu,
+  Search,
+  ShoppingBag,
+  User,
+} from "lucide-react";
 
 import MobileSidebar from "./mobileSidebar";
 import ProductSearchModal from "../landingPage/productSearchModal";
@@ -17,6 +24,12 @@ const NAV_LINKS = [
   { label: "About", href: "/about" },
 ];
 
+const ACCOUNT_LINKS = [
+  { label: "My Account", href: "/account" },
+  { label: "Edit Profile", href: "/edit-profile" },
+  { label: "Change Password", href: "/change-password" },
+];
+
 const iconButton =
   "relative grid size-10 place-items-center rounded-full text-text transition-colors hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-accent";
 
@@ -26,11 +39,12 @@ const loginButton =
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isAccountOpen, setIsAccountOpen] = useState(false);
 
-  // TODO: replace with your real auth state
-  const isLoggedIn = false;
+  const accountRef = useRef<HTMLDivElement>(null);
 
   const pathname = usePathname();
+
   const cartCount = useCartStore((state) =>
     state.items.reduce((total, item) => total + item.quantity, 0),
   );
@@ -38,8 +52,35 @@ export default function Navbar() {
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
 
+  // Close account dropdown on outside click and Escape.
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        accountRef.current &&
+        !accountRef.current.contains(event.target as Node)
+      ) {
+        setIsAccountOpen(false);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsAccountOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
   return (
     <>
+      {/* Announcement Bar */}
       <p className="bg-primary px-4 py-2 text-center text-[11px] font-bold uppercase leading-4 text-surface sm:text-xs">
         Free shipping on orders above ₹1,000 · Complimentary freebies on orders
         above ₹2,000
@@ -47,6 +88,7 @@ export default function Navbar() {
 
       <header className="sticky top-0 z-40 border-b border-outline-variant bg-surface">
         <div className="grid h-16 grid-cols-[1fr_auto_1fr] items-center px-3 lg:h-20 lg:px-6">
+          {/* Left Navigation */}
           <div>
             <button
               type="button"
@@ -77,6 +119,7 @@ export default function Navbar() {
             </nav>
           </div>
 
+          {/* Logo */}
           <Link
             href="/"
             className="font-display text-xl uppercase tracking-[0.12em] text-text lg:text-2xl"
@@ -84,7 +127,9 @@ export default function Navbar() {
             Rhode
           </Link>
 
+          {/* Right Actions */}
           <div className="flex items-center justify-end gap-1 lg:gap-3">
+            {/* Search */}
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
@@ -95,32 +140,21 @@ export default function Navbar() {
               <Search className="size-5" />
             </button>
 
-            {/* {isLoggedIn && (
-              <Link
-                href="/account"
-                aria-label="Account"
-                aria-current={isActive("/account") ? "page" : undefined}
-                className={`${iconButton} max-lg:hidden ${
-                  isActive("/account")
-                    ? "bg-surface-container text-primary"
-                    : ""
-                }`}
-              >
-                <User className="size-5" />
-              </Link>
-            )} */}
-
+            {/* Wishlist */}
             <Link
               href="/wishlist"
               aria-label="Wishlist"
               aria-current={isActive("/wishlist") ? "page" : undefined}
               className={`${iconButton} max-lg:hidden ${
-                isActive("/wishlist") ? "bg-surface-container text-primary" : ""
+                isActive("/wishlist")
+                  ? "bg-surface-container text-primary"
+                  : ""
               }`}
             >
               <Heart className="size-5" />
             </Link>
 
+            {/* Cart */}
             <Link
               href="/cart"
               aria-label={`Bag, ${cartCount} items`}
@@ -138,21 +172,71 @@ export default function Navbar() {
               )}
             </Link>
 
-            {!isLoggedIn && (
-              <Link href="/login" className={`${loginButton} hidden sm:flex`}>
-                Login
-              </Link>
-            )}
+            {/* User Account Dropdown */}
+            <div ref={accountRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setIsAccountOpen((prev) => !prev)}
+                aria-label="User account"
+                aria-expanded={isAccountOpen}
+                aria-haspopup="menu"
+                className={`${iconButton} ${
+                  isAccountOpen || isActive("/account")
+                    ? "bg-surface-container text-primary"
+                    : ""
+                }`}
+              >
+                <User className="size-5" />
+              </button>
+
+              {/* Dropdown */}
+              <div
+                className={`absolute right-0 top-full z-50 mt-3 w-52 border border-outline-variant bg-surface  shadow-lg transition-all duration-200 ${
+                  isAccountOpen
+                    ? "visible translate-y-0 opacity-100"
+                    : "invisible -translate-y-1 opacity-0"
+                }`}
+                role="menu"
+                aria-hidden={!isAccountOpen}
+              >
+                
+                <div className="border-t border-outline-variant ">
+                  {ACCOUNT_LINKS.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      role="menuitem"
+                      tabIndex={isAccountOpen ? 0 : -1}
+                      onClick={() => setIsAccountOpen(false)}
+                      className={`flex items-center justify-between px-4 py-2.5 text-xs transition-colors ${
+                        isActive(link.href)
+                          ? "bg-surface-container font-semibold text-primary"
+                          : "text-text hover:bg-surface-container hover:text-primary"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Login Button */}
+            <Link href="/login" className={`${loginButton} hidden sm:flex`}>
+              Login
+            </Link>
           </div>
         </div>
       </header>
 
+      {/* Mobile Sidebar */}
       <MobileSidebar
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         links={NAV_LINKS}
       />
 
+      {/* Product Search Modal */}
       <ProductSearchModal
         open={isSearchOpen}
         onClose={() => setIsSearchOpen(false)}
