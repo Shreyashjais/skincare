@@ -3,7 +3,6 @@
 
 import Link from "next/link";
 import { ArrowRight, Heart, ShoppingBag } from "lucide-react";
-
 import { useJsEnabled } from "@/hooks/useJsenabled";
 import { useWishlistStore } from "@/store/useWishlistStore";
 import { useCartStore } from "@/store/useCartStore";
@@ -12,7 +11,6 @@ import ProductCard from "../products/productCard";
 
 export default function WishlistView() {
   const isClient = useJsEnabled();
-
   const items = useWishlistStore((state) => state.items);
   const addToCart = useCartStore((state) => state.addToCart);
 
@@ -78,7 +76,6 @@ export default function WishlistView() {
         </div>
       </section>
 
-      {/* Wishlist Products */}
       <section className="px-4 py-8 sm:px-6 lg:py-12">
         {!isClient ? (
           <p className="py-16 text-center text-sm text-secondary">

@@ -38,7 +38,7 @@ export default function CheckoutSummary({ items, summary, selectedFreebie }: Che
         <h2 className="font-display text-xl text-text">Order Summary</h2>
       </div>
 
-      <ul className="max-h-80 divide-y divide-outline-variant/60 overflow-y-auto px-5">
+      <ul className=" divide-y divide-outline-variant/60 px-5">
         {items.map((item) => (
           <li key={`${item.product.id}-${item.variant.id}`} className="flex items-center gap-3 py-3">
             <Link

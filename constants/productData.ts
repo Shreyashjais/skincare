@@ -209,7 +209,7 @@ export const products: IProduct[] = [
         price: 1399,
         priceAfterDiscount: 1199,
         percentOff: 14,
-        inStock: false,
+        inStock: true,
       },
       {
         id: "prod_006-30ml",
@@ -218,7 +218,7 @@ export const products: IProduct[] = [
         price: 1999,
         priceAfterDiscount: 1799,
         percentOff: 10,
-        inStock: false,
+        inStock: true,
       },
     ],
   },
