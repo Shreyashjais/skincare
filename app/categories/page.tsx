@@ -18,7 +18,9 @@ export default function CategoriesPage() {
         description="Discover skincare essentials curated for every step of your daily routine."
       />
 
-      <CategorySections/>
+      <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+        <CategorySections />
+      </main>
     </>
   );
 }

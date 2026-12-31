@@ -6,7 +6,7 @@ export default function GiftSets() {
   const giftProducts = products.slice(0, 4);
 
   return (
-    <section className="bg-surface px-4 py-12 sm:px-6 lg:px-10 lg:py-16 ">
+    <section className="bg-surface  py-12  lg:py-16 ">
       <div className="mb-6">
         <SectionHeader
           eyebrow="Thoughtful Gifting"

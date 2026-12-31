@@ -15,7 +15,7 @@ export default function CategorySections() {
 
   return (
     <>
-      <section className="bg-surface px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+      <section className="bg-surface  py-12  lg:py-16">
         <div className="mb-6">
           <SectionHeader
             eyebrow="Explore Our Range"
@@ -33,7 +33,7 @@ export default function CategorySections() {
         </div>
       </section>
 
-      <section className="bg-background px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+      <section className="bg-background py-12  lg:py-16">
         <div className="mb-6">
           <SectionHeader
             eyebrow="Skincare That Understands You"

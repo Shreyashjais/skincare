@@ -4,6 +4,7 @@ import { PackageCheck, Truck, CheckCircle2 } from "lucide-react";
 import OrderTimeline from "./orderTimeline";
 import { IOrder, OrderStatus } from "@/constants/mockOrder";
 import { products } from "@/constants/productData";
+import Link from "next/link";
 
 interface OrderCardProps {
   order: IOrder;
@@ -93,50 +94,53 @@ export default function OrderCard({ order }: OrderCardProps) {
 </span>
       </div>
       <div className="px-4 sm:px-5">
-        {order.items.map((item, index) => {
-          const product = products.find(
-            (product) => product.id === item.productId,
-          );
+        
+{order.items.map((item, index) => {
+  const product = products.find(
+    (product) => product.id === item.productId,
+  );
 
-          const variant = product?.variants.find(
-            (variant) => variant.id === item.variantId,
-          );
+  const variant = product?.variants.find(
+    (variant) => variant.id === item.variantId,
+  );
 
-          if (!product) return null;
+  if (!product) return null;
 
-          return (
-            <div
-              key={`${item.productId}-${item.variantId}`}
-              className={`flex items-center gap-3 py-3 ${
-                index !== order.items.length - 1
-                  ? "border-b border-outline-variant"
-                  : ""
-              }`}
-            >
-              <div className="relative size-14 shrink-0 overflow-hidden border border-outline-variant bg-surface-container sm:size-16">
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  fill
-                  sizes="64px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="min-w-0 flex-1">
-                <h3 className="text-xs font-semibold text-text">
-                  {product.name}
-                </h3>
+  return (
+    <Link
+      key={`${item.productId}-${item.variantId}`}
+      href={`/shop/${product.slug}`}
+      className={`group flex items-center gap-3 py-3 transition-colors ${
+        index !== order.items.length - 1
+          ? "border-b border-outline-variant"
+          : ""
+      }`}
+    >
+      <div className="relative size-14 shrink-0 overflow-hidden border border-outline-variant bg-surface-container sm:size-16">
+        <Image
+          src={product.image}
+          alt={product.name}
+          fill
+          sizes="64px"
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+      </div>
+      <div className="min-w-0 flex-1">
+        <h3 className="text-xs font-semibold text-text transition-colors group-hover:text-primary">
+          {product.name}
+        </h3>
 
-                <p className="mt-1 text-[10px] text-secondary">
-                  {variant?.size ?? "Standard"} · Qty {item.quantity}
-                </p>
-              </div>
-              <p className="shrink-0 text-[11px] font-medium text-text">
-                {formatPrice(item.unitPrice * item.quantity)}
-              </p>
-            </div>
-          );
-        })}
+        <p className="mt-1 text-[10px] text-secondary">
+          {variant?.size ?? "Standard"} · Qty {item.quantity}
+        </p>
+      </div>
+      <p className="shrink-0 text-[11px] font-medium text-text">
+        {formatPrice(item.unitPrice * item.quantity)}
+      </p>
+    </Link>
+  );
+})}
+
       </div>
 
       <div className="border-t border-outline-variant bg-surface-container/30 px-4 py-4 sm:px-5">

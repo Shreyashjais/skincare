@@ -46,26 +46,22 @@ async function ShopContent({ searchParams }: ShopPageProps) {
   } = await searchParams;
 
   const selected = CATEGORY_TABS.find(
-    (tab) => tab.value === category
+    (tab) => tab.value === category,
   );
 
-  const matches = (
-    param?: string,
-    values: string[] = []
-  ) =>
+  const matches = (param?: string, values: string[] = []) =>
     !param ||
     param
       .split(",")
       .some((value) => values.includes(value));
 
-
   const activeProducts = products.filter(
-    (product) => product.isActive && !product.isFreebie
+    (product) => product.isActive && !product.isFreebie,
   );
 
-
-  const getAvailableVariants = (product: (typeof products)[number]) =>
-    product.variants.filter((variant) => variant.inStock);
+  const getAvailableVariants = (
+    product: (typeof products)[number],
+  ) => product.variants.filter((variant) => variant.inStock);
 
   const getLowestPrice = (product: (typeof products)[number]) => {
     const availableVariants = getAvailableVariants(product);
@@ -73,7 +69,9 @@ async function ShopContent({ searchParams }: ShopPageProps) {
     if (availableVariants.length === 0) return Infinity;
 
     return Math.min(
-      ...availableVariants.map((variant) => variant.priceAfterDiscount)
+      ...availableVariants.map(
+        (variant) => variant.priceAfterDiscount,
+      ),
     );
   };
 
@@ -83,7 +81,9 @@ async function ShopContent({ searchParams }: ShopPageProps) {
     if (availableVariants.length === 0) return 0;
 
     return Math.max(
-      ...availableVariants.map((variant) => variant.priceAfterDiscount)
+      ...availableVariants.map(
+        (variant) => variant.priceAfterDiscount,
+      ),
     );
   };
 
@@ -94,10 +94,8 @@ async function ShopContent({ searchParams }: ShopPageProps) {
           product.category === selected?.category) &&
         matches(concern, product.concerns) &&
         matches(ingredient, product.ingredients) &&
-        (
-          stock !== "in" ||
-          getAvailableVariants(product).length > 0
-        )
+        (stock !== "in" ||
+          getAvailableVariants(product).length > 0),
     )
     .sort((a, b) => {
       if (sort === "price-asc") {
@@ -117,6 +115,7 @@ async function ShopContent({ searchParams }: ShopPageProps) {
 
   return (
     <>
+      {/* Shop Banner */}
       <ShopBanner
         breadcrumb={
           <Breadcrumbs
@@ -137,20 +136,30 @@ async function ShopContent({ searchParams }: ShopPageProps) {
         />
       </ShopBanner>
 
-      <div className="grid gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[220px_1fr]">
-        <aside className="hidden border-r border-outline-variant pr-5 lg:block">
-          <FilterPanel />
-        </aside>
+      {/* Shop Content */}
+      <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+        <div className="grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10">
 
-        <div className="min-w-0">
-          <ShopToolbar
-            shown={filteredProducts.length}
-            total={activeProducts.length}
-          />
+          {/* Desktop Filters */}
+          <aside className="hidden lg:block">
+            <div className="sticky top-28 border-r border-outline-variant pr-6">
+              <FilterPanel />
+            </div>
+          </aside>
 
-          <ProductGrid products={filteredProducts} />
+          {/* Products */}
+          <section className="min-w-0">
+            <ShopToolbar
+              shown={filteredProducts.length}
+              total={activeProducts.length}
+            />
+
+            <div className="mt-5">
+              <ProductGrid products={filteredProducts} />
+            </div>
+          </section>
         </div>
-      </div>
+      </main>
     </>
   );
 }
@@ -158,21 +167,21 @@ async function ShopContent({ searchParams }: ShopPageProps) {
 function ShopPageSkeleton() {
   return (
     <div className="animate-pulse">
-      <div className="h-56 bg-[#F5F3EF]" />
+      <div className="h-56 bg-surface-container" />
 
-      <div className="grid gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[220px_1fr]">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:px-8">
         <div className="hidden space-y-4 lg:block">
-          <div className="h-6 w-32 rounded bg-gray-200" />
-          <div className="h-8 w-full rounded bg-gray-200" />
-          <div className="h-8 w-full rounded bg-gray-200" />
+          <div className="h-6 w-32 bg-surface-container" />
+          <div className="h-8 w-full bg-surface-container" />
+          <div className="h-8 w-full bg-surface-container" />
         </div>
 
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
           {[1, 2, 3, 4, 5, 6].map((item) => (
             <div key={item}>
-              <div className="aspect-3/4 rounded bg-gray-200" />
-              <div className="mt-3 h-4 w-3/4 rounded bg-gray-200" />
-              <div className="mt-2 h-4 w-1/2 rounded bg-gray-200" />
+              <div className="aspect-3/4 bg-surface-container" />
+              <div className="mt-3 h-4 w-3/4 bg-surface-container" />
+              <div className="mt-2 h-4 w-1/2 bg-surface-container" />
             </div>
           ))}
         </div>

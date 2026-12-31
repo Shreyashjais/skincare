@@ -1,5 +1,3 @@
-
-
 import { IOrderTimelineEvent, OrderTimelineStatus } from "@/constants/mockOrder";
 import { Check } from "lucide-react";
 

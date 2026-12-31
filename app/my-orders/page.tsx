@@ -1,7 +1,6 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
-
 import Breadcrumbs from "@/components/general/breadCrumb";
 import ShopBanner from "@/components/shop/shopBanner";
 import OrderCard from "@/components/orders/orderCard";

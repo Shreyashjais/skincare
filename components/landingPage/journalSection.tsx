@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 
 const articles = [
@@ -33,58 +32,53 @@ const articles = [
 
 export default function JournalSection() {
   return (
-    <section className="bg-surface px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
-      <div className="mx-auto ">
-
-        {/* Section Header */}
-        <div className="mb-6 flex items-end justify-between gap-4">
+    <section className="bg-surface px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
           <div>
-            <span className="font-body text-[9px] font-semibold uppercase tracking-[0.12em] text-secondary sm:text-[10px]">
+            <span className="font-body text-[10px] font-semibold uppercase tracking-[0.12em] text-secondary">
               The Journal
             </span>
 
-            <h2 className="mt-1 font-display text-2xl font-normal leading-tight text-text sm:text-3xl">
+            <h2 className="mt-2 font-display text-2xl font-normal leading-tight text-text sm:text-3xl">
               Notes on Skin & Formulation
             </h2>
           </div>
 
           <Link
             href="/journal"
-            className="mb-1 shrink-0 border-b border-primary pb-1 font-body text-[10px] font-semibold text-text transition-colors hover:border-accent hover:text-accent sm:text-xs"
+            className="mb-1 w-fit shrink-0 border-b border-primary pb-1 font-body text-[11px] font-semibold uppercase tracking-[0.08em] text-text transition-colors hover:border-accent hover:text-accent sm:text-xs"
           >
             Read All Articles
           </Link>
         </div>
-
-        {/* Article Cards */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {articles.map((article) => (
             <article
               key={article.id}
-              className="flex flex-col border border-outline-variant/70 bg-white p-4 sm:p-5"
+              className="flex flex-col border border-outline-variant/70 bg-white p-5 sm:p-6"
             >
-              <div className="font-body text-[9px] font-semibold uppercase tracking-wide text-secondary sm:text-[10px]">
+              <div className="font-body text-[10px] font-semibold uppercase tracking-wide text-secondary">
                 {article.category} · {article.readTime}
               </div>
 
-              <h3 className="mt-2 font-display text-lg font-normal leading-snug text-text sm:text-xl">
+              <h3 className="mt-3 font-display text-lg font-normal leading-snug text-text sm:text-xl">
                 {article.title}
               </h3>
 
-              <p className="mt-2 font-body text-[10px] leading-[1.7] text-secondary sm:text-[11px]">
+              <p className="mt-3 font-body text-xs leading-7 text-secondary sm:text-sm">
                 {article.description}
               </p>
 
               <Link
                 href={`/journal/${article.slug}`}
-                className="mt-4 w-fit border-b border-primary pb-0.5 font-body text-[10px] font-semibold text-text transition-colors hover:border-accent hover:text-accent"
+                className="mt-auto w-fit border-b border-primary pb-1 pt-5 font-body text-[11px] font-semibold uppercase tracking-wide text-text transition-colors hover:border-accent hover:text-accent"
               >
                 Read Essay
               </Link>
             </article>
           ))}
         </div>
-
       </div>
     </section>
   );
